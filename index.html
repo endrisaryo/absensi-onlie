@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#017661">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Absensi">
@@ -14,12 +14,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{
-  --utama:#0f766e; --utama-tua:#0b5650; --utama-muda:#dcefec; --utama-pudar:#eef7f5;
-  --aksen:#c9a227; --aksen-muda:#f5ecd0;
-  --kertas:#f5f8f6; --putih:#fff; --tinta:#1f2d29; --redam:#58675f; --garis:#dbe4e0;
+  --utama:#016f62; --utama-tua:#00514a; --utama-muda:#dcefec; --utama-pudar:#eef7f5;
+  --aksen:#d9a22a; --aksen-muda:#f8edd2;
+  --kertas:#f5f9f8; --putih:#fff; --tinta:#1f2d29; --redam:#58675f; --garis:#dbe4e0;
   --ok:#1f8a5b; --alpa:#b4372f;
   --font-ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --font-judul:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --font-judul:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --font-arab:"Amiri","Noto Naskh Arabic","Scheherazade New","Traditional Arabic","Geeza Pro",serif;
 }
 *{box-sizing:border-box}
@@ -28,7 +28,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--kertas);color:var(--tinta);font:15px/1.5 var(--font-ui);-webkit-font-smoothing:antialiased}
 body.kunci{overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
-h1,h2,h3{margin:0;font-family:var(--font-judul);font-weight:600;line-height:1.25}
+h1,h2,h3{margin:0;font-family:var(--font-judul);font-weight:700;line-height:1.25}
 p{margin:0 0 10px}
 a{color:var(--utama)}
 :focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
@@ -228,6 +228,91 @@ progress{width:100%;height:10px;accent-color:var(--utama)}
 .pratinjau-penuh{position:fixed;inset:0;z-index:90;overflow:auto}
 .qr-kaki{margin-top:10px}
 @media(max-width:699px){.lembar.penuh{height:100dvh;max-height:100dvh;border-radius:0;max-width:none}}
+/* ===== Tampilan 2.0 ===== */
+.app-bar{display:flex;align-items:center;gap:6px;margin:0 -16px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:var(--putih);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--garis)}
+.app-bar h1{flex:1;text-align:center;font-size:18px;margin:0}
+.app-bar-isi{width:40px;flex:none}
+.ikon-tombol{position:relative;width:40px;height:40px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--tinta);flex:none}
+.ikon-tombol:disabled{opacity:.35;cursor:default}
+.beranda-kepala{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 0 12px}
+.kepala-teks{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.kepala-teks b{font-size:16px;color:var(--utama-tua)}
+.kepala-teks span{font-size:13px;color:var(--redam)}
+.lonceng .titik{position:absolute;top:1px;right:-1px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--alpa);color:#fff;font-size:11px;font-style:normal;font-weight:700;display:grid;place-items:center}
+.kartu-sapa{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-radius:18px;background:var(--utama-muda);margin:0 0 14px}
+.nama-sapa{font-size:21px;font-weight:700;color:var(--utama-tua);line-height:1.2;margin:2px 0}
+.avatar{border-radius:50%;background:var(--putih);color:var(--utama);display:inline-grid;place-items:center;flex:none;border:2px solid #fff;box-shadow:0 1px 4px rgba(10,60,50,.18)}
+.kartu-status,.kartu-putih{background:var(--putih);border:1px solid var(--garis);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 2px 10px rgba(10,60,50,.05)}
+.kartu-status h2,.kartu-putih h2{font-size:16px;margin:0 0 12px}
+ul.kartu-putih{list-style:none}
+.status-baris{display:flex;gap:12px;align-items:center;margin:0 0 14px}
+.status-ikon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;background:#fbf0d9;color:#c27a0c}
+.status-ikon.ok{background:#e0f3e9;color:#1f8a5b}.status-ikon.telat{background:#fbf0d9;color:#c27a0c}.status-ikon.biru{background:#e2ecf8;color:#2f6db5}.status-ikon.abu{background:#eceff0;color:#58675f}
+.status-judul{font-weight:700;font-size:17px;color:#a8620a}.status-judul.ok{color:#176c47}.status-judul.biru{color:#1d4f8c}.status-judul.abu{color:#3b4b45}.status-judul.telat{color:#8a5a0f}
+.tombol-tumpuk{display:flex;flex-direction:column;gap:10px}
+.tb.besar{width:100%}
+.catatan-info{display:flex;gap:6px;align-items:flex-start;margin:12px 0 0;font-size:13px;color:var(--redam)}
+.ubin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
+.ubin{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:18px;background:var(--putih);border:1px solid var(--garis);text-align:left;cursor:pointer;box-shadow:0 2px 10px rgba(10,60,50,.05)}
+.ubin b{font-size:15px;color:var(--tinta)}
+.ik-bulat{width:46px;height:46px;border-radius:50%;background:var(--utama-muda);color:var(--utama);display:inline-grid;place-items:center;flex:none}
+.ik-bulat.merah{background:#fbe5e3;color:var(--alpa)}
+.segmen2{display:flex;gap:6px;padding:4px;border-radius:14px;background:var(--utama-muda);margin:0 0 14px}
+.segmen2 button{flex:1;min-height:42px;border:0;border-radius:11px;background:transparent;font-weight:700;color:var(--utama-tua);cursor:pointer}
+.segmen2 button[aria-pressed="true"]{background:var(--utama);color:#fff}
+.hitung{text-align:right;font-size:12px;color:var(--redam);margin:-8px 0 12px}
+.kal-kepala{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+.kal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.kal-nama span{font-size:12px;color:var(--redam);padding:4px 0}
+.kal-kosong{min-height:42px}
+.kal-hari{position:relative;min-height:42px;border:0;border-radius:12px;background:transparent;font:inherit;font-weight:600;cursor:pointer;color:var(--tinta)}
+.kal-hari .kal-titik{position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:transparent}
+.kal-hari.hadir .kal-titik{background:#1f8a5b}.kal-hari.terlambat .kal-titik{background:#d19a1f}.kal-hari.izin .kal-titik{background:#2f6db5}.kal-hari.dinas .kal-titik{background:#7a5bb8}.kal-hari.alpa .kal-titik{background:#c4453c}.kal-hari.libur .kal-titik{background:#9aa8a3}
+.kal-hari.libur{color:#8a9893;background:#f1f4f3}.kal-hari.depan{color:#a7b3ae}
+.kal-hari.ini{outline:2px solid var(--aksen);outline-offset:-2px}
+.kal-hari.pilih{background:var(--utama);color:#fff}.kal-hari.pilih .kal-titik{box-shadow:0 0 0 1.5px #fff}
+.kal-legenda{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:12px;color:var(--redam)}
+.kartu-hari{padding:14px;border-radius:16px;background:var(--putih);border:1px solid var(--garis);margin:0 0 10px}
+.kartu-hari.dipilih{border-color:var(--utama);box-shadow:0 0 0 2px var(--utama-muda)}
+.kartu-hari-atas{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px}
+.kartu-hari-waktu{display:flex;gap:18px;font-size:14px;color:var(--redam)}
+.kartu-hari-waktu span{display:inline-flex;align-items:center;gap:4px}
+.ringkas-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 12px;text-align:center}
+.ringkas-grid div{display:flex;flex-direction:column;padding:8px 2px;border-radius:12px;background:var(--utama-pudar)}
+.ringkas-grid b{font-size:22px;color:var(--utama-tua)}
+.bar-persen{height:10px;border-radius:5px;background:var(--garis);overflow:hidden;margin:6px 0 0}.bar-persen i{display:block;height:100%;background:var(--utama)}
+.profil-kepala{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:6px 0 16px}
+.profil-kepala h2{font-size:21px;margin-top:8px}
+.menu-profil{display:flex;flex-direction:column;gap:10px}
+.baris-menu{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--putih);border:1px solid var(--garis);text-align:left;cursor:pointer;width:100%}
+.baris-menu .utama{display:flex;flex-direction:column;flex:1;min-width:0}
+.baris-menu.merah b{color:var(--alpa)}
+.profil-kaki{position:relative;margin:40px -16px -28px;color:#fff;background:var(--utama);text-align:center}
+.profil-kaki .gelombang{position:absolute;left:0;right:0;top:-30px;color:var(--utama);line-height:0}
+.profil-kaki-isi{position:relative;display:flex;flex-direction:column;gap:2px;padding:14px 16px calc(96px + env(safe-area-inset-bottom,0px))}
+.notif-baris.baru{background:var(--utama-pudar);border-radius:12px;padding-left:8px}
+.login2{min-height:100dvh;display:flex;flex-direction:column;background:var(--kertas)}
+.login2-hero{background-color:var(--utama);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='white' stroke-opacity='.09' stroke-width='1'%3E%3Crect x='11' y='11' width='34' height='34'/%3E%3Crect x='11' y='11' width='34' height='34' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");color:#fff;text-align:center;position:relative;padding:calc(26px + env(safe-area-inset-top,0px)) 20px 0}
+.login2-isi{display:flex;flex-direction:column;align-items:center;gap:6px;padding-bottom:40px}
+.login2-logo{background:#fff;border-radius:50%;padding:6px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.login2-hero .arab{font-family:var(--font-arab);font-size:34px;line-height:1.4;color:#fff;margin-top:6px}
+.login2-hero h1{font-size:21px;color:#fff;max-width:340px}
+.login2-alamat{margin:0;font-size:13px;opacity:.88;max-width:340px}
+.gelombang{color:var(--kertas);line-height:0;display:block}
+.login2-hero .gelombang{position:absolute;left:0;right:0;bottom:-1px}
+.form-login{width:100%;max-width:420px;margin:10px auto 0;padding:0 22px}
+.kolom-ikon{display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid #c3d0ca;border-radius:12px;background:#fff;color:var(--utama);min-height:50px}
+.kolom-ikon input{border:0!important;background:transparent;min-height:46px;padding:0;flex:1;outline:none}
+.kolom-ikon:focus-within{outline:3px solid var(--aksen);outline-offset:1px}
+.mata{border:0;background:none;color:var(--utama);cursor:pointer;padding:4px;display:grid;place-items:center}
+.tengah{text-align:center;margin-top:10px}
+.silhuet{margin-top:auto;color:var(--utama);opacity:.13;padding-top:12px;line-height:0}
+.banner-pwa{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--utama-pudar);border:1px solid var(--utama-muda);margin:20px 0 0}
+.banner-teks{flex:1 1 180px;display:flex;flex-direction:column;font-size:13px;color:var(--redam)}.banner-teks b{color:var(--utama-tua);font-size:15px}
+.faq{border-bottom:1px solid var(--garis);padding:8px 0}.faq summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}.faq p{margin:4px 0 8px;color:var(--redam)}
+.langkah{padding-left:20px;margin:0 0 12px}.langkah li{margin:0 0 6px}
+@media(min-width:900px){.app-bar{margin-left:0;margin-right:0;border-radius:0 0 14px 14px}.profil-kaki{margin-left:0;margin-right:0;border-radius:18px}.profil-kaki-isi{padding-bottom:20px}.profil-kaki .gelombang{display:none}.login2-hero{border-radius:0 0 28px 28px}}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
@@ -245,8 +330,8 @@ progress{width:100%;height:10px;accent-color:var(--utama)}
 // Alamat Web App Apps Script (berakhiran /exec) dibaca dari berkas config.js.
 // Bila kosong, alamat diminta saat pertama kali dibuka dan disimpan di perangkat itu.
 const API_URL_DEFAULT = String(window.ABSENSI_API_URL || '').trim();
-const VERSI = '1.3';
-const TGL_UPDATE = '8 Oktober 2026';
+const VERSI = '2.0';
+const TGL_UPDATE = '11 November 2026';
 const LS = window.localStorage;
 const K = { api: 'absensi.api', token: 'absensi.token', dev: 'absensi.dev', suara: 'absensi.suara', pub: 'absensi.pub' };
 const TZ = 'Asia/Jakarta';
@@ -304,6 +389,14 @@ const IK = {
   silang: '<path d="M6 6l12 12M18 6L6 18"/>',
   kanan: '<path d="M9 5l7 7-7 7"/>',
   kiri: '<path d="M15 5l-7 7 7 7"/>',
+  kunci: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+  mata: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  lonceng: '<path d="M6 17v-6a6 6 0 1112 0v6l1.5 2h-15z"/><path d="M10 21h4"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  jam: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  ponsel: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>',
+  buku: '<path d="M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h10"/>',
+  masuk: '<path d="M14 4h5v16h-5"/><path d="M9 8l4 4-4 4M13 12H4"/>',
   kalender: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
   salin: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>',
   chat: '<path d="M4 20l1.4-4.2A8 8 0 1112 20a8 8 0 01-3.6-.9z"/>',
@@ -850,8 +943,8 @@ function campur(a, b, r) {
   return '#' + A.map(function (v, i) { return Math.round(v * (1 - r) + B[i] * r).toString(16).padStart(2, '0'); }).join('');
 }
 function terapkanTema(pub) {
-  const u = heks(pub && pub.tema_utama) || '#0f766e';
-  const a = heks(pub && pub.tema_aksen) || '#c9a227';
+  const u = heks(pub && pub.tema_utama) || '#016f62';
+  const a = heks(pub && pub.tema_aksen) || '#d9a22a';
   const st = document.documentElement.style;
   st.setProperty('--utama', u);
   st.setProperty('--utama-tua', campur(u, '#000000', 0.26));
@@ -977,53 +1070,89 @@ function logo(ukuran, kelas) {
 }
 
 /* ================= Layar: pengaturan awal, masuk ================= */
+function kepalaLogin(utama, kecil, denganArab) {
+  const pub = S.pub || {};
+  return h('header', { class: 'login2-hero' },
+    h('div', { class: 'login2-isi' },
+      logo(78, 'login2-logo'),
+      denganArab ? h('div', { class: 'arab', lang: 'ar', dir: 'rtl', text: 'السلام عليكم' }) : null,
+      h('h1', { text: utama }),
+      kecil ? h('p', { class: 'login2-alamat', text: kecil }) : null),
+    svgBox(GELOMBANG, 'gelombang'));
+}
+
+function kolomIkon(label, ikonNama, input, kanan) {
+  return h('label', { class: 'isian' }, h('span', { text: label }), h('div', { class: 'kolom-ikon' }, ikon(ikonNama, 20), input, kanan || null));
+}
+
 function tampilSetup(pesan) {
-  app.replaceChildren(h('div', { class: 'layar-masuk' },
-    h('header', { class: 'hero' }, h('div', { class: 'lengkung' }, logo(56, 'logo'), h('div', { class: 'salam', text: 'Hubungkan ke server' }), h('div', { class: 'kecil', text: 'Sekali saja di perangkat ini' }))),
-    h('form', { class: 'form-masuk', onsubmit: function (e) {
+  const bawaan = API_URL_DEFAULT;
+  const url = h('input', { id: 'url', type: 'url', required: true, value: urlApi(), placeholder: 'https://script.google.com/macros/s/.../exec', autocomplete: 'off' });
+  app.replaceChildren(h('div', { class: 'login2' },
+    kepalaLogin('Pengaturan server', 'Hanya diubah bila diminta admin sekolah', false),
+    h('form', { class: 'form-login', onsubmit: function (e) {
       e.preventDefault();
-      const v = $('#url', e.target).value.trim();
+      const v = url.value.trim();
       if (!/^https:\/\/.+/.test(v) && !/^http:\/\/localhost/.test(v)) { notif('Alamat harus diawali https://', 'gagal'); return; }
       LS.setItem(K.api, v); boot();
     } },
       pesan ? h('div', { class: 'pesan-galat', text: pesan }) : null,
-      isian('Alamat Web App (URL berakhiran /exec)', h('input', { id: 'url', type: 'url', required: true, value: urlApi(), placeholder: 'https://script.google.com/macros/s/.../exec', autocomplete: 'off' }),
-        'Salin dari Apps Script: Deploy, Kelola deployment, Web app.'),
-      h('button', { class: 'tb', type: 'submit', style: 'width:100%' }, 'Simpan dan lanjutkan'))));
+      h('div', { class: 'peringatan', text: 'Alamat server yang salah membuat aplikasi tidak bisa masuk. Jangan ubah kecuali diminta admin.' }),
+      isian('Alamat Web App (berakhiran /exec)', url, 'Admin menyalin alamat ini dari Apps Script: Deploy, Kelola deployment.'),
+      h('button', { class: 'tb besar', type: 'submit' }, 'Simpan dan lanjutkan'),
+      bawaan ? h('button', { class: 'tb sek', type: 'button', style: 'width:100%;margin-top:10px', onclick: function () { LS.removeItem(K.api); boot(); } }, 'Kembalikan ke alamat bawaan') : null,
+      S.pub ? h('div', { style: 'text-align:center;margin-top:10px' }, h('button', { type: 'button', class: 'tautan-kecil', onclick: function () { tampilLogin(); } }, 'Kembali ke halaman masuk')) : null)));
+}
+
+function lupaSandi() {
+  const wa = S.pub && S.pub.wa_admin;
+  lapis('Lupa kata sandi atau ganti HP', function (tutup) {
+    return [h('p', { text: 'Demi keamanan, kata sandi tidak bisa direset sendiri. Admin sekolah akan mereset akun Anda, lalu memberi kata sandi sementara.' }),
+      h('p', { class: 'kecil', text: 'Sebutkan nama dan NIY Anda saat menghubungi admin. Jika Anda berganti HP, minta admin juga mereset perangkat.' }),
+      h('div', { class: 'aksi' },
+        wa ? h('button', { class: 'tb', onclick: function () {
+          const n = $('#niy');
+          bukaLuar(linkWa(wa, "Assalamu'alaikum warahmatullahi wabarakatuh. Mohon bantuan Admin untuk mereset akun absensi saya. NIY: " + (n && n.value ? n.value : '(isi NIY Anda)') + '. Terima kasih.'));
+        } }, ikon('chat', 18), 'Hubungi admin lewat WhatsApp') : null,
+        h('button', { class: 'tb sek', onclick: tutup }, 'Tutup'))];
+  }, { tanpaFokus: true });
 }
 
 function tampilLogin(pesan) {
   S.user = null;
   document.querySelectorAll('.lapis').forEach(function (e) { e.remove(); });
   document.body.classList.remove('kunci');
+  const pub = S.pub || {};
   const msg = h('div', { class: 'pesan-galat', hidden: !pesan, text: pesan || '' });
-  const sandi = h('input', { id: 'sandi', type: 'password', required: true, autocomplete: 'current-password' });
-  const tombol = h('button', { class: 'tb', type: 'submit', style: 'width:100%' }, 'Masuk');
-  app.replaceChildren(h('div', { class: 'layar-masuk' },
-    h('header', { class: 'hero' }, h('div', { class: 'lengkung' },
-      logo(60, 'logo'), h('div', { class: 'arab', lang: 'ar', dir: 'rtl', text: 'السلام عليكم' }),
-      h('div', { class: 'salam', text: (S.pub && S.pub.nama_sekolah) || 'Absensi Guru dan Pegawai' }),
-      h('div', { class: 'kecil', text: (S.pub && S.pub.alamat_sekolah) || 'Masuk untuk melanjutkan' }))),
-    h('form', { class: 'form-masuk', onsubmit: async function (e) {
+  const niy = h('input', { id: 'niy', type: 'text', required: true, autocomplete: 'username', autocapitalize: 'off', placeholder: 'Masukkan NIY' });
+  const sandi = h('input', { id: 'sandi', type: 'password', required: true, autocomplete: 'current-password', placeholder: 'Masukkan kata sandi' });
+  const mata = h('button', { type: 'button', class: 'mata', 'aria-label': 'Tampilkan kata sandi', onclick: function () {
+    const t = sandi.type === 'password';
+    sandi.type = t ? 'text' : 'password';
+    this.setAttribute('aria-label', t ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+  } }, ikon('mata', 20));
+  const tombol = h('button', { class: 'tb besar', type: 'submit' }, 'Masuk', ikon('masuk', 20));
+  app.replaceChildren(h('div', { class: 'login2' },
+    kepalaLogin(pub.nama_sekolah || 'Absensi Guru dan Pegawai', pub.alamat_sekolah || 'Masuk untuk melanjutkan', true),
+    h('form', { class: 'form-login', 'aria-label': 'Formulir masuk', onsubmit: async function (e) {
       e.preventDefault();
       msg.hidden = true;
-      const niy = $('#niy').value.trim();
-      const h1 = await jalankan(tombol, function () { return panggil('login', { niy: niy, password: sandi.value, device_id: idPerangkat() }); });
-      if (!h1) { return; }
+      const h1 = await jalankan(tombol, function () { return panggil('login', { niy: niy.value.trim(), password: sandi.value, device_id: idPerangkat() }); });
+      if (!h1) return;
       LS.setItem(K.token, h1.r.token);
       S.user = h1.r.profil;
       bunyi('ok');
       if (S.user.wajib_ganti) tampilGantiAwal(); else masuk();
-    }, 'aria-label': 'Formulir masuk' },
+    } },
       msg,
-      isian('NIY', h('input', { id: 'niy', type: 'text', required: true, autocomplete: 'username', autocapitalize: 'off', inputmode: 'text' })),
-      isian('Kata sandi', h('div', { class: 'baris-sandi' }, sandi,
-        h('button', { type: 'button', onclick: function (ev) { const t = sandi.type === 'password'; sandi.type = t ? 'text' : 'password'; ev.target.textContent = t ? 'Sembunyikan' : 'Lihat'; } }, 'Lihat'))),
+      kolomIkon('NIY', 'orang', niy),
+      kolomIkon('Kata sandi', 'kunci', sandi, mata),
       tombol,
-      h('div', { style: 'text-align:center;margin-top:10px' }, h('button', { type: 'button', class: 'tautan-kecil', onclick: function () { tampilSetup(); } }, 'Ubah alamat server')))));
-  // tampilkan galat login di kotak pesan juga (selain toast)
-  const asli = notif;
-  void asli;
+      h('div', { class: 'tengah' }, h('button', { type: 'button', class: 'tautan-kecil tebal', onclick: lupaSandi }, 'Lupa kata sandi?')),
+      h('hr', { class: 'garis-tipis' }),
+      h('div', { class: 'tengah' }, h('button', { type: 'button', class: 'tautan-kecil', onclick: function () { tampilSetup(); } }, ikon('slider', 16), ' Pengaturan server')),
+      bannerPasang()),
+    svgBox(SIL_MASJID, 'silhuet')));
 }
 
 function tampilGantiAwal() {
@@ -1059,9 +1188,9 @@ async function keluar() {
 }
 
 /* ================= Rangka dashboard ================= */
-const NAV = { beranda: ['Beranda', 'rumah'], izin: ['Izin', 'surat'], laporan: ['Laporan', 'grafik'], keputusan: ['Keputusan', 'stempel'], akun: ['Akun', 'orang'], riwayat: ['Riwayat', 'kalender'], guru: ['Guru', 'orang2'], pengaturan: ['Pengaturan', 'slider'], lainnya: ['Lainnya', 'kotak'] };
+const NAV = { beranda: ['Beranda', 'rumah'], izin: ['Izin', 'surat'], laporan: ['Laporan', 'grafik'], keputusan: ['Keputusan', 'stempel'], akun: ['Profil', 'orang'], riwayat: ['Riwayat', 'kalender'], guru: ['Guru', 'orang2'], pengaturan: ['Pengaturan', 'slider'], lainnya: ['Lainnya', 'kotak'] };
 const RUTE = {
-  guru: { nav: ['beranda', 'izin', 'riwayat', 'akun'], semua: ['beranda', 'izin', 'riwayat', 'akun'] },
+  guru: { nav: ['beranda', 'riwayat', 'izin', 'akun'], semua: ['beranda', 'riwayat', 'izin', 'akun', 'notifikasi'] },
   kepsek: { nav: ['beranda', 'izin', 'laporan', 'keputusan', 'akun'], semua: ['beranda', 'izin', 'laporan', 'keputusan', 'akun'] },
   admin: { nav: ['beranda', 'guru', 'laporan', 'pengaturan', 'lainnya'], semua: ['beranda', 'guru', 'laporan', 'pengaturan', 'lainnya', 'izin', 'absen', 'libur', 'pesan', 'keputusan', 'arsip', 'akun', 'layarqr', 'kartu', 'absenkartu'] }
 };
@@ -1343,31 +1472,6 @@ VIEW.keputusan = async function (box, id) {
 };
 
 /* ================= Akun ================= */
-VIEW.akun = async function (box) {
-  const suara = h('input', { type: 'checkbox', checked: LS.getItem(K.suara) !== '0', onchange: function (e) { LS.setItem(K.suara, e.target.checked ? '1' : '0'); if (e.target.checked) bunyi('ok'); } });
-  const lama = h('input', { type: 'password', autocomplete: 'current-password' });
-  const baru = h('input', { type: 'password', autocomplete: 'new-password', minlength: 8 });
-  const ulang = h('input', { type: 'password', autocomplete: 'new-password' });
-  const tombol = h('button', { class: 'tb', type: 'submit' }, 'Ganti kata sandi');
-  const u = S.user;
-  const info = function (k, v) { return h('div', { class: 'baris-info' }, h('span', { class: 'kecil', text: k }), h('span', { class: 'tebal', text: v || '-' })); };
-  box.replaceChildren(judulHal('Akun saya'),
-    h('div', { class: 'kotak-profil' }, info('Nama', u.nama), info('NIY', u.niy), info('Jabatan', u.jabatan || PERAN[u.role]), info('Peran', PERAN[u.role])),
-    h('h2', { class: 'sekat', text: 'Ganti kata sandi' }),
-    h('form', { onsubmit: async function (e) {
-      e.preventDefault();
-      if (baru.value.length < 8) { notif('Kata sandi baru minimal 8 karakter.', 'gagal'); return; }
-      if (baru.value !== ulang.value) { notif('Pengulangan kata sandi tidak sama.', 'gagal'); return; }
-      const r = await jalankan(tombol, function () { return panggil('ganti_password', { lama: lama.value, baru: baru.value }); }, 'Kata sandi diperbarui.');
-      if (r) { lama.value = baru.value = ulang.value = ''; }
-    } }, isian('Kata sandi saat ini', lama), isian('Kata sandi baru', baru, 'Minimal 8 karakter.'), isian('Ulangi kata sandi baru', ulang), tombol),
-    h('h2', { class: 'sekat', text: 'Notifikasi dan suara' }),
-    h('label', { class: 'sakelar' }, suara, h('div', {}, h('div', { class: 'tebal', text: 'Bunyi notifikasi' }), h('div', { class: 'kecil', text: 'Nada singkat saat aksi berhasil atau gagal.' }))),
-    h('div', { class: 'aksi', style: 'margin-top:22px' }, h('button', { class: 'tb sek', onclick: keluar }, ikon('keluar', 18), 'Keluar')),
-    h('hr', { class: 'garis-tipis' }),
-    h('section', { class: 'info-app' }, h('h3', { text: 'Info aplikasi' }),
-      info('Versi', VERSI), info('Server', urlApi().replace(/^https?:\/\//, '').split('/')[0]), info('Update terakhir', TGL_UPDATE), info('Dev.', "Abu Karim Endri'S")));
-};
 
 /* ================= Admin: pengguna ================= */
 async function muatUsers(paksa) {
@@ -1709,11 +1813,11 @@ VIEW.pengaturan = async function (box, id) {
   if (id !== renderId) return;
   const F = function (kunci, label, tipe, ekstra) { return Object.assign({ kunci: kunci, label: label, tipe: tipe }, ekstra || {}); };
   const SEKSI = [
-    { id: 'sekolah', judul: 'Data sekolah', buka: true, isi: [F('nama_sekolah', 'Nama sekolah', 'teks'), F('alamat_sekolah', 'Alamat sekolah', 'teks')], khusus: 'logo' },
+    { id: 'sekolah', judul: 'Data sekolah', buka: true, isi: [F('nama_sekolah', 'Nama sekolah', 'teks'), F('alamat_sekolah', 'Alamat sekolah', 'teks'), F('slogan', 'Slogan sekolah', 'teks', { bantuan: 'Tampil di bagian bawah halaman Profil.' })], khusus: 'logo' },
     { id: 'tema', judul: 'Warna tampilan', isi: [F('tema_utama', 'Warna utama', 'warna'), F('tema_aksen', 'Warna aksen', 'warna')], khusus: 'tema' },
     { id: 'lokasi', judul: 'Lokasi dan area absen', isi: [F('lat_sekolah', 'Lintang (latitude)', 'angka'), F('lng_sekolah', 'Bujur (longitude)', 'angka'), F('radius_m', 'Radius area absen (meter)', 'angka', { bantuan: 'Guru hanya bisa absen di dalam radius ini dari titik sekolah.' }), F('akurasi_maks_m', 'Akurasi GPS maksimum (meter)', 'angka', { bantuan: 'Absen ditolak bila sinyal GPS lebih kasar dari ini.' })], khusus: 'lokasi' },
     { id: 'jam', judul: 'Jam dan hari kerja', isi: [F('jam_buka', 'Absen masuk dibuka pukul', 'jam'), F('jam_masuk', 'Batas jam masuk', 'jam'), F('toleransi_menit', 'Toleransi keterlambatan (menit)', 'angka'), F('jam_pulang_min', 'Absen pulang mulai pukul', 'jam'), F('hari_kerja', 'Hari kerja', 'hari'), F('bulan_mulai_tahun_ajaran', 'Tahun ajaran dimulai bulan', 'pilih', { pilihan: BULAN.map(function (b, i) { return [String(i + 1), b]; }) })] },
-    { id: 'notif', judul: 'Notifikasi', isi: [F('email_kepsek', 'Email kepala sekolah', 'teks', { bantuan: 'Cadangan bila akun kepala sekolah belum punya email. Beberapa alamat dipisah koma.', hint: 'kepsek@sekolah.sch.id' }), F('wa_kepsek', 'Nomor WhatsApp kepala sekolah', 'teks', { hint: '0812...' }), F('notif_email_aktif', 'Kirim notifikasi email', 'sakelar'), F('tautan_berlaku_jam', 'Tautan keputusan di email berlaku (jam)', 'angka'), F('wa_gateway', 'Pengiriman WhatsApp otomatis', 'pilih', { pilihan: [['none', 'Tidak aktif (kirim manual lewat tautan)'], ['fonnte', 'Gateway berlangganan (Fonnte)']], bantuan: 'Gateway butuh langganan dan token di Script Properties.' })] },
+    { id: 'notif', judul: 'Notifikasi', isi: [F('email_kepsek', 'Email kepala sekolah', 'teks', { bantuan: 'Cadangan bila akun kepala sekolah belum punya email. Beberapa alamat dipisah koma.', hint: 'kepsek@sekolah.sch.id' }), F('wa_kepsek', 'Nomor WhatsApp kepala sekolah', 'teks', { hint: '0812...' }), F('wa_admin', 'Nomor WhatsApp admin', 'teks', { hint: '0812...', bantuan: 'Dipakai pada tombol bantuan Lupa kata sandi.' }), F('notif_email_aktif', 'Kirim notifikasi email', 'sakelar'), F('tautan_berlaku_jam', 'Tautan keputusan di email berlaku (jam)', 'angka'), F('wa_gateway', 'Pengiriman WhatsApp otomatis', 'pilih', { pilihan: [['none', 'Tidak aktif (kirim manual lewat tautan)'], ['fonnte', 'Gateway berlangganan (Fonnte)']], bantuan: 'Gateway butuh langganan dan token di Script Properties.' })] },
     { id: 'disiplin', judul: 'Batas catatan disiplin', isi: [F('batas_terlambat_bulan', 'Terlambat dalam sebulan (kali)', 'angka'), F('batas_alpa_bulan', 'Tanpa keterangan dalam sebulan (hari)', 'angka'), F('batas_izin_keluar_bulan', 'Izin keluar dalam sebulan (kali)', 'angka')] }
   ];
   const peta = SEKSI.map(function (s) { return bagianPengaturan(s, P); });
@@ -1796,7 +1900,7 @@ VIEW.lainnya = async function (box) {
     item('pesan', 'chat', 'Pesan WhatsApp', 'Pengumuman dan pengingat ke guru'),
     item('keputusan', 'stempel', 'Keputusan disiplin', 'Daftar keputusan kepala sekolah'),
     item('arsip', 'arsip', 'Arsip tahun ajaran', 'Pindahkan data tahun ajaran yang sudah berakhir'),
-    item('akun', 'orang', 'Akun saya', 'Kata sandi, bunyi notifikasi, keluar')));
+    item('akun', 'orang', 'Profil saya', 'Data diri, kata sandi, notifikasi, keluar')));
 };
 
 /* ================= Guru: lokasi dan proses berlokasi ================= */
@@ -1907,131 +2011,291 @@ function absenKembali(izin) {
 }
 
 async function berandaGuru(box, id) {
-  const dua = await Promise.all([panggil('riwayat_saya', { bulan: bulanIni() }), panggil('izin_saya'), panggil('pengaturan_publik'), panggil('info_libur', { tanggal: hariIni() })]);
+  const hari = hariIni();
+  const dua = await Promise.all([panggil('riwayat_saya', { bulan: bulanIni() }), panggil('izin_saya'), panggil('pengaturan_publik'), panggil('info_libur', { tanggal: hari }), panggil('disiplin_saya')]);
   if (id !== renderId) return;
-  S.pub = dua[2]; LS.setItem(K.pub, JSON.stringify(S.pub));
-  const tgl = hariIni();
-  const rec = dua[0].absensi.filter(function (a) { return a.tanggal === tgl; })[0];
-  const keluarHariIni = dua[1].filter(function (i) { return i.jenis === 'izin_keluar' && i.tanggal === tgl; });
+  S.pub = dua[2];
+  try { LS.setItem(K.pub, JSON.stringify(S.pub)); } catch (e) { /* abaikan */ }
+  const abs = dua[0].absensi;
+  const rec = abs.filter(function (a) { return a.tanggal === hari; })[0];
+  const libur = dua[3];
+  const keluarHariIni = dua[1].filter(function (i) { return i.jenis === 'izin_keluar' && i.tanggal === hari; });
   const aktifKeluar = keluarHariIni.filter(function (i) { return !i.jam_kembali_aktual && i.status !== 'ditolak'; })[0];
-  const kal = h('p', { class: 'kalimat' });
-  const info = [];
-  const aksi = h('div', { class: 'aksi', style: 'flex-direction:column;align-items:stretch' });
-  const besar = function (label, kelas, fn) { return h('button', { class: 'tb besar ' + (kelas || ''), onclick: fn }, label); };
+  const jamPulang = S.pub.jam_pulang_min;
+  const bisaPulang = !jamPulang || menitDari(jamSekarang()) >= menitDari(jamPulang);
+  const notifikasi = kumpulNotif(dua[1], dua[4]);
+  const belum = jumlahBelumDibaca(notifikasi);
+  const nama = (S.pub && S.pub.nama_sekolah) || 'Absensi';
+  const hadir = abs.filter(function (a) { return a.jam_masuk; }).length;
+  const telat = abs.filter(function (a) { return a.status === 'terlambat'; }).length;
 
+  // kartu status hari ini
+  let ikonStatus = 'jam', kelasStatus = 'menunggu', judul, sub;
+  const tombol = [];
+  const besar = function (label, ikonNama, kelas, fn, mati) { return h('button', { class: 'tb besar ' + (kelas || ''), disabled: !!mati, onclick: fn }, ikon(ikonNama, 22), label); };
+  let catatan = null;
   if (rec && rec.jam_pulang) {
-    kal.textContent = 'Absen hari ini sudah selesai.';
-    info.push(h('p', { class: 'kecil', text: 'Masuk pukul ' + rec.jam_masuk + ', pulang pukul ' + rec.jam_pulang + '.' }));
+    ikonStatus = 'centang'; kelasStatus = 'ok'; judul = 'Absen hari ini selesai'; sub = 'Masuk pukul ' + rec.jam_masuk + ', pulang pukul ' + rec.jam_pulang + '.';
   } else if (rec && rec.jam_masuk) {
     const st = STATUS[rec.status] || [rec.status, 'abu'];
-    kal.textContent = 'Sudah absen masuk pukul ' + rec.jam_masuk + '.';
-    info.push(h('div', {}, lencana(st[0], st[1])));
-    if (aktifKeluar) aksi.append(besar('Saya sudah kembali ke sekolah', '', function () { absenKembali(aktifKeluar); }));
-    aksi.append(besar('Absen pulang', aktifKeluar ? 'sek' : '', function () { absen('pulang'); }));
-    if (!aktifKeluar) aksi.append(besar('Izin keluar', 'sek', formIzinKeluar));
+    ikonStatus = 'centang'; kelasStatus = rec.status === 'terlambat' ? 'telat' : 'ok';
+    judul = 'Sudah absen masuk pukul ' + rec.jam_masuk; sub = st[0] + '.';
+    if (aktifKeluar) tombol.push(besar('Saya sudah kembali ke sekolah', 'masuk', '', function () { absenKembali(aktifKeluar); }));
+    tombol.push(besar('Absen pulang', 'unggah', aktifKeluar ? 'sek' : '', function () { absen('pulang'); }, !bisaPulang));
+    if (!bisaPulang) catatan = 'Tombol pulang aktif mulai pukul ' + jamPulang + '.';
+    if (!aktifKeluar) tombol.push(besar('Izin keluar', 'jam', 'sek', formIzinKeluar));
   } else if (rec && (rec.status === 'izin' || rec.status === 'dinas_luar')) {
-    kal.textContent = 'Hari ini tercatat ' + STATUS[rec.status][0].toLowerCase() + '.';
-    info.push(h('p', { class: 'kecil', text: 'Anda tidak perlu absen hari ini.' }));
-  } else if (dua[3].seluruhnya_libur) {
-    kal.textContent = 'Hari ini libur.';
-    info.push(h('p', { class: 'kecil', text: 'Anda tidak perlu absen atau mengajukan izin.' + (dua[3].libur[0] && dua[3].libur[0].keterangan !== 'Bukan hari kerja' ? ' Keterangan: ' + dua[3].libur[0].keterangan + '.' : '') }));
+    ikonStatus = 'info'; kelasStatus = 'biru'; judul = 'Hari ini tercatat ' + STATUS[rec.status][0].toLowerCase(); sub = 'Anda tidak perlu absen hari ini.';
+  } else if (libur.seluruhnya_libur) {
+    ikonStatus = 'kalender'; kelasStatus = 'abu'; judul = 'Hari ini libur';
+    sub = 'Anda tidak perlu absen atau mengajukan izin.' + (libur.libur[0] && libur.libur[0].keterangan !== 'Bukan hari kerja' ? ' Keterangan: ' + libur.libur[0].keterangan + '.' : '');
   } else {
-    kal.textContent = 'Anda belum absen masuk.';
-    info.push(h('p', { class: 'kecil', text: 'Pastikan Anda berada di area sekolah dan lokasi HP menyala.' }));
-    aksi.append(besar('Absen masuk', '', function () { absen('masuk'); }));
+    judul = 'Belum absen masuk'; sub = 'Silakan lakukan absensi saat tiba.';
+    tombol.push(besar('Absen masuk', 'masuk', '', function () { absen('masuk'); }));
+    tombol.push(besar('Absen pulang', 'unggah', 'sek', function () { absen('pulang'); }, true));
+    catatan = 'Tombol pulang aktif setelah absen masuk tercatat' + (jamPulang ? ' dan mulai pukul ' + jamPulang : '') + '.';
   }
 
+  const ubin = function (ik, judulU, ket, fn) { return h('button', { class: 'ubin', onclick: fn }, h('span', { class: 'ik-bulat' }, ikon(ik, 26)), h('b', { text: judulU }), h('span', { class: 'kecil', text: ket })); };
   box.replaceChildren(
-    hero(S.user.nama, S.user.jabatan),
-    h('h2', { text: 'Hari ini', style: 'font-size:20px' }), kal, info, aksi,
-    keluarHariIni.length ? [h('h2', { class: 'sekat', text: 'Izin keluar hari ini' }), h('ul', { class: 'daftar' }, keluarHariIni.map(function (i) {
+    h('header', { class: 'beranda-kepala' }, logo(46), h('div', { class: 'kepala-teks' }, h('b', { text: nama }), h('span', { text: 'Absensi Guru dan Pegawai' })),
+      h('button', { class: 'ikon-tombol lonceng', 'aria-label': 'Notifikasi' + (belum ? ', ' + belum + ' belum dibaca' : ''), onclick: function () { location.hash = '#/notifikasi'; } },
+        ikon('lonceng', 24), belum ? h('i', { class: 'titik', text: belum > 9 ? '9+' : String(belum) }) : null)),
+    h('section', { class: 'kartu-sapa' },
+      h('div', {}, h('div', { class: 'kecil', text: "Assalamu'alaikum warahmatullahi wabarakatuh," }), h('div', { class: 'nama-sapa', text: 'Bapak/Ibu ' + S.user.nama }),
+        h('div', { class: 'kecil', text: tglPanjang(hari) })), avatar(58)),
+    h('section', { class: 'kartu-status' },
+      h('h2', { text: 'Status kehadiran hari ini' }),
+      h('div', { class: 'status-baris' }, h('span', { class: 'status-ikon ' + kelasStatus }, ikon(ikonStatus, 26)), h('div', {}, h('div', { class: 'status-judul ' + kelasStatus, text: judul }), h('div', { class: 'kecil', text: sub }))),
+      tombol.length ? h('div', { class: 'tombol-tumpuk' }, tombol) : null,
+      catatan ? h('p', { class: 'catatan-info' }, ikon('info', 16), ' ' + catatan) : null),
+    keluarHariIni.length ? h('section', { class: 'kartu-putih' }, h('h2', { text: 'Izin keluar hari ini' }), h('ul', { class: 'daftar' }, keluarHariIni.map(function (i) {
       const si = STATUS_IZIN[i.status] || [i.status, 'abu'];
       return h('li', { class: 'baris' }, h('div', { class: 'utama' }, h('div', { class: 'nama', text: 'Keluar pukul ' + i.jam_keluar + (i.jam_kembali_aktual ? ', kembali ' + i.jam_kembali_aktual : '') }),
-        h('div', { class: 'kecil', text: i.alasan }), i.keputusan_catatan ? h('div', { class: 'kecil', text: 'Catatan kepala sekolah: ' + i.keputusan_catatan }) : null), lencana(si[0], si[1]));
-    }))] : null,
-    h('p', { class: 'kecil', style: 'margin-top:18px', text: 'Izin tidak masuk dan dinas luar diajukan dari menu Izin.' }));
+        h('div', { class: 'kecil', text: i.alasan }), i.keputusan_catatan ? h('div', { class: 'kecil', text: 'Catatan: ' + i.keputusan_catatan }) : null), lencana(si[0], si[1]));
+    }))) : null,
+    h('div', { class: 'ubin-grid' },
+      ubin('kalender', 'Riwayat', 'Lihat catatan absensi', function () { S.tabRiw = 'harian'; location.hash = '#/riwayat'; }),
+      ubin('surat', 'Izin dan Sakit', 'Ajukan ketidakhadiran', function () { S.tabIzin = 'ajukan'; location.hash = '#/izin'; }),
+      ubin('grafik', 'Rekap Bulan Ini', 'Hadir ' + hadir + ', terlambat ' + telat, function () { S.tabRiw = 'bulanan'; location.hash = '#/riwayat'; }),
+      ubin('buku', 'Panduan', 'Cara memakai aplikasi', bukaPanduan)));
 }
 
 /* ================= Guru: Izin ================= */
-function formIzinHari(jenis) {
-  lapis(jenis === 'dinas_luar' ? 'Dinas luar' : 'Izin tidak masuk', function (tutup) {
-    const dari = h('input', { type: 'date', value: hariIni(), min: tambahHari(hariIni(), -7) });
-    const sampai = h('input', { type: 'date', min: tambahHari(hariIni(), -7) });
-    const alasan = h('textarea', { maxlength: '300', placeholder: jenis === 'dinas_luar' ? 'Contoh: Pelatihan kurikulum di dinas pendidikan' : 'Contoh: Sakit, ada surat dokter' });
-    const peringatan = h('div', { class: 'peringatan', hidden: true });
-    let libur = false;
-    async function cekLibur() {
-      if (!dari.value) return;
-      try {
-        const r = await panggil('info_libur', { tanggal: dari.value, tanggal_selesai: sampai.value && sampai.value >= dari.value ? sampai.value : dari.value });
-        libur = r.seluruhnya_libur;
-        if (r.seluruhnya_libur) {
-          peringatan.textContent = 'Tanggal yang Anda pilih jatuh pada hari libur atau bukan hari kerja' + (r.libur[0] && r.libur[0].keterangan !== 'Bukan hari kerja' ? ' (' + r.libur[0].keterangan + ')' : '') + '. Anda tidak perlu mengajukan izin.';
-          peringatan.hidden = false;
-        } else if (r.libur.length) {
-          peringatan.textContent = 'Sebagian tanggal berupa hari libur (' + r.libur.map(function (x) { return tglPendek(x.tanggal); }).join(', ') + ') dan tidak dihitung sebagai izin.';
-          peringatan.hidden = false;
-        } else peringatan.hidden = true;
-      } catch (e) { libur = false; peringatan.hidden = true; }
-    }
-    dari.addEventListener('change', cekLibur); sampai.addEventListener('change', cekLibur); cekLibur();
-    const tombol = h('button', { class: 'tb', onclick: async function () {
-      await cekLibur(); // pastikan status libur sesuai tanggal terakhir yang dipilih
-      if (libur) { notif('Tanggal yang dipilih hari libur. Anda tidak perlu mengajukan izin.', 'gagal'); return; }
-      if (alasan.value.trim().length < 3) { notif('Tulis alasan terlebih dahulu.', 'gagal'); return; }
-      if (!dari.value) { notif('Pilih tanggal mulai.', 'gagal'); return; }
-      if (sampai.value && sampai.value < dari.value) { notif('Tanggal akhir tidak boleh sebelum tanggal mulai.', 'gagal'); return; }
-      const h1 = await jalankan(tombol, function () { return panggil('ajukan_izin', { jenis: jenis, tanggal: dari.value, tanggal_selesai: sampai.value || dari.value, alasan: alasan.value }); }, 'Pengajuan terkirim ke kepala sekolah.');
-      if (!h1) return;
-      tutup(); tampil();
-      tawarkanWa(h1.r.wa_kepsek, 'Kabari kepala sekolah lewat WhatsApp?', 'Pengajuan sudah dikirim ke email kepala sekolah. Kirim juga lewat WhatsApp bila perlu.');
-    } }, 'Kirim pengajuan');
-    return [h('p', { class: 'kecil', text: 'Lokasi tidak dicek untuk pengajuan ini. Keputusan kepala sekolah dikirim ke email Anda dan tampil di sini.' }),
-      h('div', { class: 'dua' }, isian('Mulai tanggal', dari), isian('Sampai (opsional)', sampai)), peringatan, isian('Alasan', alasan),
-      h('div', { class: 'aksi' }, tombol, h('button', { class: 'tb sek', onclick: tutup }, 'Batal'))];
-  });
+function formulirIzin(selesai) {
+  const jenis = h('select', { 'aria-label': 'Jenis pengajuan' }, [['tidak_masuk', 'Izin tidak masuk'], ['dinas_luar', 'Dinas luar']].map(function (o) { return h('option', { value: o[0], text: o[1] }); }));
+  const dari = h('input', { type: 'date', value: hariIni(), min: tambahHari(hariIni(), -7) });
+  const sampai = h('input', { type: 'date', min: tambahHari(hariIni(), -7) });
+  const alasan = h('textarea', { maxlength: '300', placeholder: 'Tulis keterangan pengajuan', 'aria-label': 'Keterangan' });
+  const hitung = h('div', { class: 'hitung', text: '0/300' });
+  alasan.addEventListener('input', function () { hitung.textContent = alasan.value.length + '/300'; });
+  const peringatan = h('div', { class: 'peringatan', hidden: true });
+  let libur = false;
+  async function cekLibur() {
+    if (!dari.value) return;
+    try {
+      const r = await panggil('info_libur', { tanggal: dari.value, tanggal_selesai: sampai.value && sampai.value >= dari.value ? sampai.value : dari.value });
+      libur = r.seluruhnya_libur;
+      if (r.seluruhnya_libur) {
+        peringatan.textContent = 'Tanggal yang Anda pilih jatuh pada hari libur atau bukan hari kerja' + (r.libur[0] && r.libur[0].keterangan !== 'Bukan hari kerja' ? ' (' + r.libur[0].keterangan + ')' : '') + '. Anda tidak perlu mengajukan izin.';
+        peringatan.hidden = false;
+      } else if (r.libur.length) {
+        peringatan.textContent = 'Sebagian tanggal berupa hari libur (' + r.libur.map(function (x) { return tglPendek(x.tanggal); }).join(', ') + ') dan tidak dihitung sebagai izin.';
+        peringatan.hidden = false;
+      } else peringatan.hidden = true;
+    } catch (e) { libur = false; peringatan.hidden = true; }
+  }
+  dari.addEventListener('change', cekLibur); sampai.addEventListener('change', cekLibur); cekLibur();
+  const tombol = h('button', { class: 'tb besar', type: 'button', onclick: async function () {
+    await cekLibur();
+    if (libur) { notif('Tanggal yang dipilih hari libur. Anda tidak perlu mengajukan izin.', 'gagal'); return; }
+    if (alasan.value.trim().length < 3) { notif('Tulis keterangan terlebih dahulu.', 'gagal'); return; }
+    if (!dari.value) { notif('Pilih tanggal mulai.', 'gagal'); return; }
+    if (sampai.value && sampai.value < dari.value) { notif('Tanggal akhir tidak boleh sebelum tanggal mulai.', 'gagal'); return; }
+    const h1 = await jalankan(tombol, function () { return panggil('ajukan_izin', { jenis: jenis.value, tanggal: dari.value, tanggal_selesai: sampai.value || dari.value, alasan: alasan.value }); }, 'Pengajuan terkirim ke kepala sekolah.');
+    if (!h1) return;
+    selesai();
+    tawarkanWa(h1.r.wa_kepsek, 'Kabari kepala sekolah lewat WhatsApp?', 'Pengajuan sudah dikirim ke email kepala sekolah. Kirim juga lewat WhatsApp bila perlu.');
+  } }, ikon('masuk', 20), 'Kirim pengajuan');
+  return h('section', { class: 'kartu-putih' },
+    h('h2', { text: 'Form pengajuan' }),
+    isian('Jenis', jenis),
+    h('div', { class: 'dua' }, isian('Mulai tanggal', dari), isian('Sampai (opsional)', sampai)),
+    peringatan,
+    isian('Keterangan', alasan), hitung,
+    tombol,
+    h('p', { class: 'catatan-info' }, ikon('info', 16), ' Pengajuan akan diproses oleh kepala sekolah dan keputusannya dikirim ke email Anda.'));
 }
 
 async function izinGuru(box, id) {
   const rows = await panggil('izin_saya');
   if (id !== renderId) return;
-  box.replaceChildren(judulHal('Izin', 'Ajukan izin tidak masuk atau dinas luar. Izin keluar diajukan dari Beranda saat Anda di sekolah.'),
-    h('div', { class: 'aksi', style: 'margin-top:0' },
-      h('button', { class: 'tb', onclick: function () { formIzinHari('tidak_masuk'); } }, ikon('plus', 18), 'Izin tidak masuk'),
-      h('button', { class: 'tb sek', onclick: function () { formIzinHari('dinas_luar'); } }, ikon('plus', 18), 'Dinas luar')),
-    h('h2', { class: 'sekat', text: 'Pengajuan saya' }),
-    rows.length ? h('ul', { class: 'daftar' }, rows.map(function (i) {
-      const si = STATUS_IZIN[i.status] || [i.status, 'abu'];
-      return h('li', { class: 'baris', style: 'align-items:flex-start' },
-        h('div', { class: 'utama' }, h('div', { class: 'nama', text: JENIS_IZIN[i.jenis] }), h('div', { class: 'kecil', text: teksIzin(i) }), h('div', { class: 'kecil', text: i.alasan }),
-          i.keputusan_catatan ? h('div', { class: 'kecil', text: 'Catatan kepala sekolah: ' + i.keputusan_catatan }) : null),
-        lencana(si[0], si[1]));
-    })) : kosong('Belum ada pengajuan', 'Pengajuan yang Anda buat tampil di sini beserta keputusannya.'));
+  const isi = h('div');
+  function gambar() {
+    const tab = S.tabIzin || 'ajukan';
+    if (tab === 'ajukan') {
+      isi.replaceChildren(formulirIzin(function () { S.tabIzin = 'riwayat'; tampil(); }),
+        h('section', { class: 'kartu-putih' }, h('h2', { text: 'Izin keluar' }),
+          h('p', { class: 'kecil', text: 'Izin keluar saat jam kerja diajukan dari Beranda setelah Anda absen masuk dan masih berada di sekolah.' }),
+          h('button', { class: 'tb sek', onclick: function () { location.hash = '#/beranda'; } }, 'Ke Beranda')));
+    } else {
+      isi.replaceChildren(rows.length ? h('ul', { class: 'daftar kartu-putih' }, rows.map(function (i) {
+        const si = STATUS_IZIN[i.status] || [i.status, 'abu'];
+        return h('li', { class: 'baris', style: 'align-items:flex-start' },
+          h('div', { class: 'utama' }, h('div', { class: 'nama', text: JENIS_IZIN[i.jenis] }), h('div', { class: 'kecil', text: teksIzin(i) }), h('div', { class: 'kecil', text: i.alasan }),
+            i.keputusan_catatan ? h('div', { class: 'kecil', text: 'Catatan: ' + i.keputusan_catatan }) : null), lencana(si[0], si[1]));
+      })) : kosong('Belum ada pengajuan', 'Pengajuan yang Anda buat tampil di sini beserta keputusannya.'));
+    }
+  }
+  box.replaceChildren(barJudul('Izin dan Sakit'), segmenBaru([['ajukan', 'Ajukan'], ['riwayat', 'Riwayat']], S.tabIzin || 'ajukan', function (t) { S.tabIzin = t; gambar(); }), isi);
+  gambar();
 }
 
 /* ================= Guru: Riwayat ================= */
+const NAMA_HARI_PENDEK = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+
 VIEW.riwayat = async function (box, id) {
   const bulan = S.bulanRiw || bulanIni();
-  const dua = await Promise.all([panggil('riwayat_saya', { bulan: bulan }), panggil('disiplin_saya')]);
+  const p = bulan.split('-').map(Number);
+  const jumlahHari = new Date(Date.UTC(p[0], p[1], 0)).getUTCDate();
+  const awal = bulan + '-01', akhir = bulan + '-' + ('0' + jumlahHari).slice(-2);
+  const tiga = await Promise.all([panggil('riwayat_saya', { bulan: bulan }), panggil('info_libur', { tanggal: awal, tanggal_selesai: akhir }), panggil('disiplin_saya')]);
   if (id !== renderId) return;
-  const rows = dua[0].absensi.slice().sort(function (a, b) { return a.tanggal < b.tanggal ? 1 : -1; });
-  const hadir = rows.filter(function (r) { return r.jam_masuk; }).length;
-  const telat = rows.filter(function (r) { return r.status === 'terlambat'; }).length;
-  box.replaceChildren(judulHal('Riwayat', 'Catatan kehadiran Anda per bulan.'),
-    h('div', { class: 'bilah' }, h('input', { type: 'month', value: bulan, max: bulanIni(), 'aria-label': 'Pilih bulan', onchange: function (e) { S.bulanRiw = e.target.value || bulanIni(); tampil(); } })),
-    h('dl', { class: 'angka' }, [['Hadir', hadir], ['Terlambat', telat], ['Izin dan dinas', rows.length - hadir]].map(function (p) { return h('div', {}, h('dt', { text: p[0] }), h('dd', { text: String(p[1]) })); })),
-    rows.length ? h('ul', { class: 'daftar' }, rows.map(function (r) {
-      const st = STATUS[r.status] || [r.status || '-', 'abu'];
-      const hari = tglObj(r.tanggal).toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
-      return h('li', { class: 'baris' }, h('div', { class: 'utama' }, h('div', { class: 'nama', text: hari }),
-        h('div', { class: 'kecil', text: r.jam_masuk ? 'Masuk ' + r.jam_masuk + (r.jam_pulang ? ', pulang ' + r.jam_pulang : ', belum absen pulang') : (r.catatan || '') }),
-        r.sumber === 'manual' ? h('div', { class: 'kecil', text: 'Dicatat oleh admin: ' + (r.catatan || '') }) : null), lencana(st[0], st[1]));
-    })) : kosong('Belum ada catatan pada ' + namaBulan(bulan), ''),
-    dua[1].length ? [h('h2', { class: 'sekat', text: 'Keputusan kepala sekolah untuk saya' }), h('ul', { class: 'daftar' }, dua[1].map(function (x) {
-      return h('li', { class: 'baris', style: 'align-items:flex-start' }, h('div', { class: 'utama' },
-        h('div', { class: 'rantai', style: 'margin:0 0 4px' }, lencana(LABEL_TINDAKAN[x.tindakan] || x.label, x.status === 'aktif' ? 'emas' : 'abu'), x.status === 'dicabut' ? lencana('Dicabut', 'abu') : null),
-        h('div', { class: 'kecil', text: 'Periode ' + namaBulan(x.periode) }), h('p', { style: 'margin:6px 0 0', text: x.catatan })));
-    }))] : null);
+  const hari = hariIni();
+  const absByTgl = {}, liburByTgl = {};
+  tiga[0].absensi.forEach(function (a) { absByTgl[a.tanggal] = a; });
+  tiga[1].libur.forEach(function (l) { liburByTgl[l.tanggal] = l.keterangan; });
+
+  // status tiap tanggal: hadir, terlambat, izin, dinas, libur, alpa, depan, hariini
+  const hitung = { hadir: 0, terlambat: 0, izin: 0, dinas: 0, alpa: 0 };
+  const baris = [];
+  for (let i = 1; i <= jumlahHari; i++) {
+    const tgl = bulan + '-' + ('0' + i).slice(-2);
+    const rec = absByTgl[tgl];
+    let jenis;
+    if (rec) {
+      if (rec.jam_masuk) { jenis = rec.status === 'terlambat' ? 'terlambat' : 'hadir'; hitung.hadir++; if (jenis === 'terlambat') hitung.terlambat++; }
+      else if (rec.status === 'dinas_luar') { jenis = 'dinas'; hitung.dinas++; }
+      else { jenis = 'izin'; hitung.izin++; }
+    } else if (liburByTgl[tgl] !== undefined) jenis = 'libur';
+    else if (tgl > hari) jenis = 'depan';
+    else if (tgl === hari) jenis = 'hariini';
+    else { jenis = 'alpa'; hitung.alpa++; }
+    baris.push({ tgl: tgl, hari: i, jenis: jenis, rec: rec });
+  }
+  const LABEL = { hadir: ['Hadir', 'tepat'], terlambat: ['Terlambat', 'terlambat'], izin: ['Izin', 'izin'], dinas: ['Dinas luar', 'dl'], alpa: ['Alpa', 'alpa'], libur: ['Libur', 'abu'], hariini: ['Belum absen', 'abu'], depan: ['', 'abu'] };
+  let dipilih = S.hariRiw && S.hariRiw.indexOf(bulan) === 0 ? S.hariRiw : (bulan === bulanIni() ? hari : akhir);
+  const tab = S.tabRiw || 'harian';
+  const isi = h('div');
+
+  function kartuHari(b) {
+    const lb = LABEL[b.jenis];
+    const hariTeks = tglObj(b.tgl).toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    return h('article', { class: 'kartu-hari' + (b.tgl === dipilih ? ' dipilih' : ''), id: 'h' + b.tgl },
+      h('div', { class: 'kartu-hari-atas' }, h('b', { text: hariTeks }), lb[0] ? lencana(lb[0], lb[1]) : null),
+      b.rec && b.rec.jam_masuk ? h('div', { class: 'kartu-hari-waktu' },
+        h('span', {}, ikon('jam', 16), ' Masuk ', h('b', { text: b.rec.jam_masuk })), h('span', {}, ikon('jam', 16), ' Pulang ', h('b', { text: b.rec.jam_pulang || '-' }))) :
+        h('div', { class: 'kecil', text: b.jenis === 'libur' ? (liburByTgl[b.tgl] || 'Libur') : b.rec ? (b.rec.catatan || 'Tercatat') : b.jenis === 'alpa' ? 'Tidak ada catatan kehadiran.' : '' }),
+      b.rec && b.rec.sumber === 'manual' ? h('div', { class: 'kecil', text: 'Dicatat oleh admin: ' + (b.rec.catatan || '') }) : null);
+  }
+
+  function gambar() {
+    if (tab === 'harian') {
+      const geser = (tglObj(awal).getUTCDay() + 6) % 7; // Senin = 0
+      const sel = [];
+      for (let k = 0; k < geser; k++) sel.push(h('span', { class: 'kal-kosong' }));
+      baris.forEach(function (b) {
+        sel.push(h('button', { type: 'button', class: 'kal-hari ' + b.jenis + (b.tgl === dipilih ? ' pilih' : '') + (b.tgl === hari ? ' ini' : ''), 'aria-label': tglPendek(b.tgl) + (LABEL[b.jenis][0] ? ', ' + LABEL[b.jenis][0] : ''), onclick: function () {
+          dipilih = b.tgl; S.hariRiw = b.tgl; gambar();
+          const el = document.getElementById('h' + b.tgl); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        } }, h('span', { text: String(b.hari) }), h('i', { class: 'kal-titik' })));
+      });
+      const daftar = baris.filter(function (b) { return b.jenis !== 'depan' && b.jenis !== 'hariini' || b.rec; }).reverse();
+      isi.replaceChildren(
+        h('section', { class: 'kartu-putih' },
+          h('div', { class: 'kal-kepala' },
+            h('button', { class: 'ikon-tombol', 'aria-label': 'Bulan sebelumnya', onclick: function () { S.bulanRiw = tambahBulan(bulan, -1); tampil(); } }, ikon('kiri', 20)),
+            h('b', { text: namaBulan(bulan) }),
+            h('button', { class: 'ikon-tombol', 'aria-label': 'Bulan berikutnya', disabled: bulan >= bulanIni(), onclick: function () { S.bulanRiw = tambahBulan(bulan, 1); tampil(); } }, ikon('kanan', 20))),
+          h('div', { class: 'kal-grid kal-nama' }, NAMA_HARI_PENDEK.map(function (n) { return h('span', { text: n }); })),
+          h('div', { class: 'kal-grid' }, sel),
+          h('div', { class: 'kal-legenda' }, [['hadir', 'Hadir'], ['terlambat', 'Terlambat'], ['izin', 'Izin'], ['dinas', 'Dinas'], ['alpa', 'Alpa'], ['libur', 'Libur']].map(function (l) { return h('span', { class: 'kal-hari ' + l[0], style: 'display:inline-flex;gap:5px;align-items:center;padding:0;min-height:0;background:none' }, h('i', { class: 'kal-titik', style: 'position:static;display:inline-block' }), l[1]); }))),
+        daftar.length ? daftar.map(kartuHari) : kosong('Belum ada catatan pada ' + namaBulan(bulan), ''));
+    } else {
+      const pembagi = hitung.hadir + hitung.izin + hitung.dinas + hitung.alpa;
+      const persen = pembagi ? Math.round(100 * hitung.hadir / pembagi) : 0;
+      isi.replaceChildren(
+        h('section', { class: 'kartu-putih' }, h('h2', { text: 'Rekap ' + namaBulan(bulan) }),
+          h('div', { class: 'ringkas-grid' }, [['Hadir', hitung.hadir], ['Terlambat', hitung.terlambat], ['Izin', hitung.izin], ['Dinas luar', hitung.dinas], ['Alpa', hitung.alpa]].map(function (x) { return h('div', {}, h('b', { text: String(x[1]) }), h('span', { class: 'kecil', text: x[0] })); })),
+          h('div', { class: 'kecil', text: 'Tingkat kehadiran ' + persen + '%' }), h('div', { class: 'bar-persen' }, h('i', { style: 'width:' + persen + '%' }))),
+        tiga[2].length ? h('section', { class: 'kartu-putih' }, h('h2', { text: 'Keputusan kepala sekolah untuk saya' }), h('ul', { class: 'daftar' }, tiga[2].map(function (x) {
+          return h('li', { class: 'baris', style: 'align-items:flex-start' }, h('div', { class: 'utama' },
+            h('div', { class: 'rantai', style: 'margin:0 0 4px' }, lencana(LABEL_TINDAKAN[x.tindakan] || x.label, x.status === 'aktif' ? 'emas' : 'abu'), x.status === 'dicabut' ? lencana('Dicabut', 'abu') : null),
+            h('div', { class: 'kecil', text: 'Periode ' + namaBulan(x.periode) }), h('p', { style: 'margin:6px 0 0', text: x.catatan })));
+        }))) : null);
+    }
+  }
+  box.replaceChildren(barJudul('Riwayat Absensi'), segmenBaru([['harian', 'Harian'], ['bulanan', 'Bulanan']], tab, function (t) { gantiTab(t); }), isi);
+  function gantiTab(t) { S.tabRiw = t; tampil(); }
+  gambar();
+};
+
+function tambahBulan(bulan, n) {
+  const p = bulan.split('-').map(Number);
+  const d = new Date(Date.UTC(p[0], p[1] - 1 + n, 1));
+  return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2);
+}
+
+/* ================= Profil (semua peran) ================= */
+VIEW.akun = async function (box) {
+  const u = S.user;
+  const info = function (k, v) { return h('div', { class: 'baris-info' }, h('span', { class: 'kecil', text: k }), h('span', { class: 'tebal', text: v || '-' })); };
+  const baris = function (ik, judul, ket, fn, merah) {
+    return h('button', { class: 'baris-menu' + (merah ? ' merah' : ''), onclick: fn }, h('span', { class: 'ik-bulat' + (merah ? ' merah' : '') }, ikon(ik, 22)), h('span', { class: 'utama' }, h('b', { text: judul }), h('span', { class: 'kecil', text: ket })), ikon('kanan', 18));
+  };
+  function dataDiri() {
+    lapis('Data diri', function (tutup) {
+      return [h('div', { class: 'kotak-profil' }, info('Nama', u.nama), info('NIY', u.niy), info('Jabatan', u.jabatan || PERAN[u.role]), info('Peran', PERAN[u.role])),
+        h('p', { class: 'kecil', text: 'Untuk mengubah data, hubungi admin sekolah.' }), h('div', { class: 'aksi' }, h('button', { class: 'tb', onclick: tutup }, 'Tutup'))];
+    }, { tanpaFokus: true });
+  }
+  function ubahSandi() {
+    lapis('Ubah kata sandi', function (tutup) {
+      const lama = h('input', { type: 'password', autocomplete: 'current-password' });
+      const baru = h('input', { type: 'password', autocomplete: 'new-password', minlength: 8 });
+      const ulang = h('input', { type: 'password', autocomplete: 'new-password' });
+      const tombol = h('button', { class: 'tb', type: 'button', onclick: async function () {
+        if (baru.value.length < 8) { notif('Kata sandi baru minimal 8 karakter.', 'gagal'); return; }
+        if (baru.value !== ulang.value) { notif('Pengulangan kata sandi tidak sama.', 'gagal'); return; }
+        const r = await jalankan(tombol, function () { return panggil('ganti_password', { lama: lama.value, baru: baru.value }); }, 'Kata sandi diperbarui.');
+        if (r) tutup();
+      } }, 'Simpan kata sandi baru');
+      return [isian('Kata sandi saat ini', lama), isian('Kata sandi baru', baru, 'Minimal 8 karakter.'), isian('Ulangi kata sandi baru', ulang), h('div', { class: 'aksi' }, tombol, h('button', { class: 'tb sek', onclick: tutup }, 'Batal'))];
+    });
+  }
+  function pengaturanNotif() {
+    lapis('Notifikasi dan suara', function (tutup) {
+      const suara = h('input', { type: 'checkbox', checked: LS.getItem(K.suara) !== '0', onchange: function (e) { LS.setItem(K.suara, e.target.checked ? '1' : '0'); if (e.target.checked) bunyi('ok'); } });
+      return [h('label', { class: 'sakelar' }, suara, h('div', {}, h('div', { class: 'tebal', text: 'Bunyi notifikasi' }), h('div', { class: 'kecil', text: 'Nada singkat saat aksi berhasil atau gagal.' }))),
+        h('p', { class: 'kecil', text: 'Keputusan atas pengajuan Anda tampil di ikon lonceng pada Beranda dan dikirim ke email Anda.' }), h('div', { class: 'aksi' }, h('button', { class: 'tb', onclick: tutup }, 'Tutup'))];
+    }, { tanpaFokus: true });
+  }
+  function tentang() {
+    lapis('Tentang aplikasi', function (tutup) {
+      return [h('div', { class: 'kotak-profil' }, info('Versi', VERSI), info('Server', urlApi().replace(/^https?:\/\//, '').split('/')[0]), info('Update terakhir', TGL_UPDATE), info('Dev.', "Abu Karim Endri'S")),
+        h('div', { class: 'aksi' }, h('button', { class: 'tb sek', onclick: pasangLayarUtama }, ikon('ponsel', 18), 'Cara pasang di layar utama'), h('button', { class: 'tb', onclick: tutup }, 'Tutup'))];
+    }, { tanpaFokus: true });
+  }
+  const slogan = (S.pub && S.pub.slogan) || "Bersama Membangun Generasi Qur'ani";
+  box.replaceChildren(barJudul('Profil'),
+    h('section', { class: 'profil-kepala' }, avatar(92), h('h2', { text: u.nama }), h('div', { class: 'kecil', text: u.jabatan || PERAN[u.role] }), h('div', { class: 'kecil', text: 'NIY : ' + u.niy })),
+    h('div', { class: 'menu-profil' },
+      baris('orang', 'Data Diri', 'Nama, jabatan, dan informasi lainnya', dataDiri),
+      baris('kunci', 'Ubah Kata Sandi', 'Atur kata sandi akun Anda', ubahSandi),
+      baris('lonceng', 'Notifikasi', 'Atur pemberitahuan aplikasi', pengaturanNotif),
+      baris('info', 'Tentang Aplikasi', 'Versi dan informasi aplikasi', tentang),
+      baris('keluar', 'Keluar', 'Keluar dari akun', keluar, true)),
+    h('footer', { class: 'profil-kaki' }, svgBox(GELOMBANG, 'gelombang atas'), h('div', { class: 'profil-kaki-isi' }, h('b', { text: (S.pub && S.pub.nama_sekolah) || 'Absensi' }), h('span', { text: slogan }))));
 };
 
 VIEW.beranda = function (box, id) { return S.user.role === 'guru' ? berandaGuru(box, id) : berandaPimpinan(box, id); };
@@ -2341,6 +2605,116 @@ VIEW.absenkartu = async function (box) {
     h('div', { class: 'aksi', style: 'margin-top:0' }, h('button', { class: 'tb besar', onclick: function () { bukaAbsenKartu(S.modeKartu || 'masuk'); } }, ikon('cari', 20), 'Pindai kartu guru')),
     h('p', { class: 'kecil', text: 'Lokasi HP petugas dicek seperti absen biasa. Kartu yang hilang bisa diganti dari menu Kartu guru; kartu lama otomatis tidak berlaku.' }));
 };
+
+/* ================= Tampilan 2.0: komponen bersama ================= */
+const SIL_MASJID = '<svg viewBox="0 0 360 90" preserveAspectRatio="xMidYMax meet" width="100%" aria-hidden="true"><g fill="currentColor"><rect x="0" y="72" width="360" height="18"/><rect x="118" y="54" width="124" height="20"/><path d="M128 54a52 38 0 0 1 104 0z"/><rect x="178" y="6" width="4" height="14"/><circle cx="180" cy="22" r="4"/><rect x="58" y="26" width="12" height="48"/><path d="M58 26l6-15 6 15z"/><rect x="290" y="26" width="12" height="48"/><path d="M290 26l6-15 6 15z"/><path d="M84 72a15 15 0 0 1 30 0z"/><path d="M246 72a15 15 0 0 1 30 0z"/></g></svg>';
+const GELOMBANG = '<svg viewBox="0 0 400 46" preserveAspectRatio="none" width="100%" height="46" aria-hidden="true"><path d="M0 22C70 -6 150 52 250 24S370 2 400 16V46H0Z" fill="currentColor"/><path d="M0 22C70 -6 150 52 250 24S370 2 400 16" fill="none" stroke="var(--aksen)" stroke-width="3"/></svg>';
+function svgBox(html, kelas) { const s = h('div', { class: kelas || '' }); s.innerHTML = html; return s; }
+
+function avatar(ukuran) {
+  return h('span', { class: 'avatar', style: 'width:' + ukuran + 'px;height:' + ukuran + 'px' }, ikon('orang', Math.round(ukuran * 0.56)));
+}
+
+function barJudul(judul, kanan) {
+  return h('header', { class: 'app-bar' },
+    h('button', { class: 'ikon-tombol', 'aria-label': 'Kembali ke Beranda', onclick: function () { location.hash = '#/beranda'; } }, ikon('kiri', 22)),
+    h('h1', { text: judul }), kanan || h('span', { class: 'app-bar-isi' }));
+}
+
+function segmenBaru(pilihan, aktif, onPilih) {
+  const el = h('div', { class: 'segmen2', role: 'group' });
+  pilihan.forEach(function (p) {
+    el.append(h('button', { type: 'button', 'aria-pressed': String(p[0] === aktif), onclick: function () {
+      el.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      this.setAttribute('aria-pressed', 'true');
+      onPilih(p[0]);
+    } }, p[1]));
+  });
+  return el;
+}
+
+function jamSekarang() { return new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()); }
+function menitDari(jam) { const p = String(jam).split(':'); return Number(p[0]) * 60 + Number(p[1]); }
+
+/* ----- Notifikasi dalam aplikasi (tanpa push): keputusan izin dan keputusan disiplin ----- */
+const K_NOTIF = 'absensi.notifSeen';
+function kumpulNotif(izin, disiplin) {
+  const hasil = [];
+  izin.forEach(function (i) {
+    if (i.status === 'menunggu' || !i.keputusan_at) return;
+    hasil.push({
+      waktu: i.keputusan_at, ikon: i.status === 'disetujui' ? 'centang' : 'silang',
+      judul: JENIS_IZIN[i.jenis] + (i.status === 'disetujui' ? ' disetujui' : ' ditolak'),
+      teks: teksIzin(i) + (i.keputusan_catatan ? '. Catatan: ' + i.keputusan_catatan : '')
+    });
+  });
+  disiplin.forEach(function (x) {
+    if (x.tindakan === 'tidak_ada_tindakan') return;
+    hasil.push({ waktu: x.dibuat_at, ikon: 'stempel', judul: 'Keputusan: ' + (LABEL_TINDAKAN[x.tindakan] || x.label), teks: 'Periode ' + namaBulan(x.periode) + '. ' + x.catatan });
+  });
+  return hasil.sort(function (a, b) { return a.waktu < b.waktu ? 1 : -1; });
+}
+function jumlahBelumDibaca(daftar) {
+  const seen = LS.getItem(K_NOTIF) || '';
+  return daftar.filter(function (n) { return n.waktu > seen; }).length;
+}
+
+VIEW.notifikasi = async function (box, id) {
+  const dua = await Promise.all([panggil('izin_saya'), panggil('disiplin_saya')]);
+  if (id !== renderId) return;
+  const daftar = kumpulNotif(dua[0], dua[1]);
+  const seen = LS.getItem(K_NOTIF) || '';
+  if (daftar.length) LS.setItem(K_NOTIF, daftar[0].waktu);
+  box.replaceChildren(barJudul('Notifikasi'),
+    daftar.length ? h('ul', { class: 'daftar' }, daftar.map(function (n) {
+      return h('li', { class: 'baris notif-baris' + (n.waktu > seen ? ' baru' : ''), style: 'align-items:flex-start' },
+        h('span', { class: 'ik-bulat' }, ikon(n.ikon, 22)),
+        h('div', { class: 'utama' }, h('div', { class: 'nama', text: n.judul }), h('div', { class: 'kecil', text: n.teks }), h('div', { class: 'kecil', text: n.waktu.slice(0, 16) })));
+    })) : kosong('Belum ada notifikasi', 'Keputusan atas pengajuan izin dan keputusan kepala sekolah akan tampil di sini.'));
+};
+
+/* ----- Pasang di layar utama (PWA) ----- */
+let eventPasang = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); eventPasang = e; });
+function sudahTerpasang() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
+
+function pasangLayarUtama() {
+  if (sudahTerpasang()) { notif('Aplikasi sudah terpasang di layar utama.', 'ok'); return; }
+  if (eventPasang) { eventPasang.prompt(); eventPasang.userChoice.then(function () { eventPasang = null; }); return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const langkah = ios
+    ? ['Buka alamat aplikasi di Safari.', 'Ketuk tombol Bagikan (kotak dengan panah ke atas).', 'Pilih Tambah ke Layar Utama, lalu ketuk Tambah.', 'Buka aplikasi dari ikon yang baru muncul, lalu masuk.']
+    : ['Buka alamat aplikasi di Chrome.', 'Ketuk menu titik tiga di pojok kanan atas.', 'Pilih Instal aplikasi atau Tambahkan ke layar utama.', 'Buka aplikasi dari ikon yang baru muncul, lalu masuk.'];
+  lapis('Pasang di layar utama', function (tutup) {
+    return [h('div', { class: 'peringatan', text: 'Pasang dulu, baru masuk. Jika Anda sudah masuk lewat browser lalu memasang ikon, akun bisa dianggap perangkat lain dan perlu direset admin.' }),
+      h('ol', { class: 'langkah' }, langkah.map(function (l) { return h('li', { text: l }); })),
+      h('div', { class: 'aksi' }, h('button', { class: 'tb', onclick: tutup }, 'Mengerti'))];
+  }, { tanpaFokus: true });
+}
+
+function bannerPasang() {
+  if (sudahTerpasang()) return null;
+  return h('div', { class: 'banner-pwa' },
+    h('span', { class: 'ik-bulat' }, ikon('ponsel', 26)),
+    h('div', { class: 'banner-teks' }, h('b', { text: 'Akses lebih mudah dengan PWA' }), h('span', { text: 'Pasang di layar utama agar tampil seperti aplikasi biasa, tanpa Play Store.' })),
+    h('button', { class: 'tb kecil-tb', type: 'button', onclick: pasangLayarUtama }, ikon('centang', 16), 'Pasang di Layar Utama'));
+}
+
+/* ----- Panduan singkat untuk guru dan pegawai ----- */
+function bukaPanduan() {
+  const butir = [
+    ['Cara absen masuk', 'Pastikan Anda sudah berada di area sekolah dan lokasi HP menyala. Ketuk Absen masuk, tunggu lokasi terbaca, lalu tunggu hasilnya.'],
+    ['Cara absen pulang', 'Ketuk Absen pulang setelah jam pulang. Tombol aktif setelah absen masuk tercatat.'],
+    ['Perlu keluar sekolah saat jam kerja', 'Dari Beranda, ketuk Izin keluar (setelah absen masuk), isi alasan, lalu kirim. Setelah kembali, ketuk Saya sudah kembali ke sekolah.'],
+    ['Tidak masuk atau dinas luar', 'Buka menu Izin, pilih jenis, isi tanggal dan keterangan, lalu kirim. Keputusan akan tampil di Notifikasi.'],
+    ['Absen ditolak: di luar area atau GPS kurang akurat', 'Dekati gedung sekolah atau pindah ke tempat terbuka, lalu ketuk Coba lagi. Bila tetap ditolak, hubungi admin.'],
+    ['Ganti HP atau lupa kata sandi', 'Hubungi admin sekolah. Admin akan mereset akun atau perangkat Anda.']
+  ];
+  lapis('Panduan singkat', function (tutup) {
+    return [butir.map(function (b) { return h('details', { class: 'faq' }, h('summary', { text: b[0] }), h('p', { text: b[1] })); }),
+      h('div', { class: 'aksi' }, h('button', { class: 'tb', onclick: tutup }, 'Tutup'))];
+  }, { tanpaFokus: true });
+}
 
 /* ================= Mulai ================= */
 async function boot() {
