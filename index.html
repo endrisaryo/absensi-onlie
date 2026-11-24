@@ -330,8 +330,8 @@ ul.kartu-putih{list-style:none}
 // Alamat Web App Apps Script (berakhiran /exec) dibaca dari berkas config.js.
 // Bila kosong, alamat diminta saat pertama kali dibuka dan disimpan di perangkat itu.
 const API_URL_DEFAULT = String(window.ABSENSI_API_URL || '').trim();
-const VERSI = '2.0';
-const TGL_UPDATE = '11 November 2026';
+const VERSI = '2.1';
+const TGL_UPDATE = '18 November 2026';
 const LS = window.localStorage;
 const K = { api: 'absensi.api', token: 'absensi.token', dev: 'absensi.dev', suara: 'absensi.suara', pub: 'absensi.pub' };
 const TZ = 'Asia/Jakarta';
@@ -1188,14 +1188,16 @@ async function keluar() {
 }
 
 /* ================= Rangka dashboard ================= */
-const NAV = { beranda: ['Beranda', 'rumah'], izin: ['Izin', 'surat'], laporan: ['Laporan', 'grafik'], keputusan: ['Keputusan', 'stempel'], akun: ['Profil', 'orang'], riwayat: ['Riwayat', 'kalender'], guru: ['Guru', 'orang2'], pengaturan: ['Pengaturan', 'slider'], lainnya: ['Lainnya', 'kotak'] };
+const NAV = { beranda: ['Beranda', 'rumah'], izin: ['Izin', 'surat'], laporan: ['Laporan', 'grafik'], keputusan: ['Keputusan', 'stempel'], kehadiran: ['Kehadiran', 'orang2'], pesanyys: ['Pesan', 'surat'], akun: ['Profil', 'orang'], riwayat: ['Riwayat', 'kalender'], guru: ['Guru', 'orang2'], pengaturan: ['Pengaturan', 'slider'], lainnya: ['Lainnya', 'kotak'] };
 const RUTE = {
-  guru: { nav: ['beranda', 'riwayat', 'izin', 'akun'], semua: ['beranda', 'riwayat', 'izin', 'akun', 'notifikasi'] },
-  kepsek: { nav: ['beranda', 'izin', 'laporan', 'keputusan', 'akun'], semua: ['beranda', 'izin', 'laporan', 'keputusan', 'akun'] },
+  guru: { nav: ['beranda', 'riwayat', 'izin', 'akun'], semua: ['beranda', 'riwayat', 'izin', 'akun', 'notifikasi', 'kartusaya'] },
+  kepsek: { nav: ['beranda', 'kehadiran', 'izin', 'laporan', 'akun'], semua: ['beranda', 'kehadiran', 'izin', 'laporan', 'keputusan', 'akun', 'riwayat', 'notifikasi', 'kartusaya'] },
+  operasional: { nav: ['beranda', 'izin', 'laporan', 'akun'], semua: ['beranda', 'izin', 'laporan', 'akun'] },
+  yayasan: { nav: ['beranda', 'laporan', 'pesanyys', 'akun'], semua: ['beranda', 'laporan', 'pesanyys', 'akun'] },
   admin: { nav: ['beranda', 'guru', 'laporan', 'pengaturan', 'lainnya'], semua: ['beranda', 'guru', 'laporan', 'pengaturan', 'lainnya', 'izin', 'absen', 'libur', 'pesan', 'keputusan', 'arsip', 'akun', 'layarqr', 'kartu', 'absenkartu'] }
 };
 const INDUK = { layarqr: 'lainnya', kartu: 'lainnya', absenkartu: 'lainnya', izin: 'lainnya', absen: 'lainnya', libur: 'lainnya', pesan: 'lainnya', keputusan: 'lainnya', arsip: 'lainnya', akun: 'lainnya' };
-const PERAN = { admin: 'Administrator', kepsek: 'Kepala sekolah', guru: 'Guru', layar: 'Layar QR sekolah' };
+const PERAN = { admin: 'Administrator', kepsek: 'Kepala sekolah', guru: 'Guru', layar: 'Layar QR sekolah', yayasan: 'Yayasan', operasional: 'Operasional Pendidikan' };
 
 function merek() {
   return h('div', { class: 'merek' }, logo(40), h('div', {}, h('b', { text: (S.pub && S.pub.nama_sekolah) || 'Absensi' }), h('span', { class: 'kecil', text: PERAN[S.user.role] })));
@@ -1255,7 +1257,7 @@ async function kirimLaporan(tombol, data) {
 
 async function berandaPimpinan(box, id) {
   const tgl = S.tgl || hariIni();
-  const dua = await Promise.all([panggil('rekap_harian', { tanggal: tgl }), panggil('izin_menunggu')]);
+  const dua = await Promise.all([panggil('rekap_harian', { tanggal: tgl }), S.user.role === 'yayasan' ? Promise.resolve([]) : panggil('izin_menunggu')]);
   if (id !== renderId) return;
   const rek = dua[0], menunggu = dua[1];
   const j = rek.jumlah;
@@ -1478,7 +1480,7 @@ async function muatUsers(paksa) {
   if (!S.users || paksa) S.users = await panggil('admin_daftar_user');
   return S.users;
 }
-const ROLE_LABEL = { guru: 'Guru atau pegawai', kepsek: 'Kepala sekolah', admin: 'Administrator', layar: 'Layar QR sekolah (tablet)' };
+const ROLE_LABEL = { guru: 'Guru atau pegawai', kepsek: 'Kepala sekolah', operasional: 'Operasional Pendidikan', yayasan: 'Yayasan', admin: 'Administrator', layar: 'Layar QR sekolah (tablet)' };
 const STATUS_USER = [['aktif', 'Aktif'], ['cuti', 'Cuti'], ['tugas_belajar', 'Tugas belajar'], ['nonaktif', 'Nonaktif']];
 
 VIEW.guru = async function (box, id) {
@@ -1507,7 +1509,7 @@ VIEW.guru = async function (box, id) {
       h('button', { class: 'tb sek', onclick: function () { formImpor(); } }, ikon('unggah', 18), 'Impor banyak sekaligus')),
     h('div', { class: 'bilah' },
       h('input', { type: 'text', placeholder: 'Cari nama atau NIY', value: f.q, 'aria-label': 'Cari pengguna', oninput: function (e) { f.q = e.target.value; gambar(); } }),
-      h('select', { 'aria-label': 'Filter peran', value: f.role, onchange: function (e) { f.role = e.target.value; gambar(); } }, [['semua', 'Semua peran'], ['guru', 'Guru dan pegawai'], ['kepsek', 'Kepala sekolah'], ['admin', 'Administrator']].map(function (o) { return h('option', { value: o[0], text: o[1] }); })),
+      h('select', { 'aria-label': 'Filter peran', value: f.role, onchange: function (e) { f.role = e.target.value; gambar(); } }, [['semua', 'Semua peran'], ['guru', 'Guru dan pegawai'], ['kepsek', 'Kepala sekolah'], ['operasional', 'Operasional Pendidikan'], ['yayasan', 'Yayasan'], ['admin', 'Administrator']].map(function (o) { return h('option', { value: o[0], text: o[1] }); })),
       h('select', { 'aria-label': 'Filter status', value: f.status, onchange: function (e) { f.status = e.target.value; gambar(); } }, [['semua', 'Semua status']].concat(STATUS_USER).map(function (o) { return h('option', { value: o[0], text: o[1] }); }))),
     hitung, daftar);
   gambar();
@@ -1641,7 +1643,7 @@ function formImpor() {
 
 /* ================= Admin: absen manual ================= */
 VIEW.absen = async function (box, id) {
-  const users = (await muatUsers()).filter(function (u) { return u.role === 'guru' && u.status === 'aktif'; }).sort(function (a, b) { return a.nama < b.nama ? -1 : 1; });
+  const users = (await muatUsers()).filter(function (u) { return (u.role === 'guru' || u.role === 'kepsek') && u.status === 'aktif'; }).sort(function (a, b) { return a.nama < b.nama ? -1 : 1; });
   if (id !== renderId) return;
   const cari = h('input', { type: 'text', placeholder: 'Ketik untuk mencari guru', 'aria-label': 'Cari guru' });
   const pilih = h('select', { size: '5', 'aria-label': 'Pilih guru', style: 'min-height:140px' });
@@ -1817,7 +1819,7 @@ VIEW.pengaturan = async function (box, id) {
     { id: 'tema', judul: 'Warna tampilan', isi: [F('tema_utama', 'Warna utama', 'warna'), F('tema_aksen', 'Warna aksen', 'warna')], khusus: 'tema' },
     { id: 'lokasi', judul: 'Lokasi dan area absen', isi: [F('lat_sekolah', 'Lintang (latitude)', 'angka'), F('lng_sekolah', 'Bujur (longitude)', 'angka'), F('radius_m', 'Radius area absen (meter)', 'angka', { bantuan: 'Guru hanya bisa absen di dalam radius ini dari titik sekolah.' }), F('akurasi_maks_m', 'Akurasi GPS maksimum (meter)', 'angka', { bantuan: 'Absen ditolak bila sinyal GPS lebih kasar dari ini.' })], khusus: 'lokasi' },
     { id: 'jam', judul: 'Jam dan hari kerja', isi: [F('jam_buka', 'Absen masuk dibuka pukul', 'jam'), F('jam_masuk', 'Batas jam masuk', 'jam'), F('toleransi_menit', 'Toleransi keterlambatan (menit)', 'angka'), F('jam_pulang_min', 'Absen pulang mulai pukul', 'jam'), F('hari_kerja', 'Hari kerja', 'hari'), F('bulan_mulai_tahun_ajaran', 'Tahun ajaran dimulai bulan', 'pilih', { pilihan: BULAN.map(function (b, i) { return [String(i + 1), b]; }) })] },
-    { id: 'notif', judul: 'Notifikasi', isi: [F('email_kepsek', 'Email kepala sekolah', 'teks', { bantuan: 'Cadangan bila akun kepala sekolah belum punya email. Beberapa alamat dipisah koma.', hint: 'kepsek@sekolah.sch.id' }), F('wa_kepsek', 'Nomor WhatsApp kepala sekolah', 'teks', { hint: '0812...' }), F('wa_admin', 'Nomor WhatsApp admin', 'teks', { hint: '0812...', bantuan: 'Dipakai pada tombol bantuan Lupa kata sandi.' }), F('notif_email_aktif', 'Kirim notifikasi email', 'sakelar'), F('tautan_berlaku_jam', 'Tautan keputusan di email berlaku (jam)', 'angka'), F('wa_gateway', 'Pengiriman WhatsApp otomatis', 'pilih', { pilihan: [['none', 'Tidak aktif (kirim manual lewat tautan)'], ['fonnte', 'Gateway berlangganan (Fonnte)']], bantuan: 'Gateway butuh langganan dan token di Script Properties.' })] },
+    { id: 'notif', judul: 'Notifikasi', isi: [F('email_kepsek', 'Email kepala sekolah', 'teks', { bantuan: 'Cadangan bila akun kepala sekolah belum punya email. Beberapa alamat dipisah koma.', hint: 'kepsek@sekolah.sch.id' }), F('wa_kepsek', 'Nomor WhatsApp kepala sekolah', 'teks', { hint: '0812...' }), F('email_operasional', 'Email Operasional Pendidikan', 'teks', { bantuan: 'Cadangan bila akun Operasional belum punya email. Dipakai untuk pengajuan izin kepala sekolah.', hint: 'operasional@sekolah.sch.id' }), F('wa_operasional', 'Nomor WhatsApp Operasional Pendidikan', 'teks', { hint: '0812...' }), F('wa_admin', 'Nomor WhatsApp admin', 'teks', { hint: '0812...', bantuan: 'Dipakai pada tombol bantuan Lupa kata sandi.' }), F('notif_email_aktif', 'Kirim notifikasi email', 'sakelar'), F('tautan_berlaku_jam', 'Tautan keputusan di email berlaku (jam)', 'angka'), F('wa_gateway', 'Pengiriman WhatsApp otomatis', 'pilih', { pilihan: [['none', 'Tidak aktif (kirim manual lewat tautan)'], ['fonnte', 'Gateway berlangganan (Fonnte)']], bantuan: 'Gateway butuh langganan dan token di Script Properties.' })] },
     { id: 'disiplin', judul: 'Batas catatan disiplin', isi: [F('batas_terlambat_bulan', 'Terlambat dalam sebulan (kali)', 'angka'), F('batas_alpa_bulan', 'Tanpa keterangan dalam sebulan (hari)', 'angka'), F('batas_izin_keluar_bulan', 'Izin keluar dalam sebulan (kali)', 'angka')] }
   ];
   const peta = SEKSI.map(function (s) { return bagianPengaturan(s, P); });
@@ -1998,7 +2000,7 @@ function formIzinKeluar() {
           tutup();
           prosesBerlokasi('Izin keluar',
             function (lok, qr) { return panggil('ajukan_izin', Object.assign({ jenis: 'izin_keluar', alasan: a, jam_kembali: k, lat: lok.lat, lng: lok.lng, akurasi: lok.akurasi }, qr || {})); },
-            function (r, tutup2) { return panelSukses('Pengajuan terkirim', [['Menunggu keputusan kepala sekolah']], tutup2, tawaranWa(r.wa_kepsek)); });
+            function (r, tutup2) { return panelSukses('Pengajuan terkirim', [[S.user.role === 'kepsek' ? 'Menunggu keputusan Operasional Pendidikan' : 'Menunggu keputusan kepala sekolah']], tutup2, tawaranWa(r.wa_kepsek)); });
         } }, 'Kirim pengajuan'),
         h('button', { class: 'tb sek', onclick: tutup }, 'Batal'))];
   });
@@ -2076,9 +2078,10 @@ async function berandaGuru(box, id) {
     }))) : null,
     h('div', { class: 'ubin-grid' },
       ubin('kalender', 'Riwayat', 'Lihat catatan absensi', function () { S.tabRiw = 'harian'; location.hash = '#/riwayat'; }),
-      ubin('surat', 'Izin dan Sakit', 'Ajukan ketidakhadiran', function () { S.tabIzin = 'ajukan'; location.hash = '#/izin'; }),
+      ubin('surat', 'Izin dan Sakit', 'Ajukan ketidakhadiran', function () { S.tabIzin = 'ajukan'; if (S.user.role === 'kepsek') S.tabKep = 'saya'; location.hash = '#/izin'; }),
       ubin('grafik', 'Rekap Bulan Ini', 'Hadir ' + hadir + ', terlambat ' + telat, function () { S.tabRiw = 'bulanan'; location.hash = '#/riwayat'; }),
-      ubin('buku', 'Panduan', 'Cara memakai aplikasi', bukaPanduan)));
+      ubin('buku', 'Panduan', 'Cara memakai aplikasi', bukaPanduan),
+      ubin('masuk', 'Kartu Saya', 'Tampilkan kartu absensi', function () { location.hash = '#/kartusaya'; })));
 }
 
 /* ================= Guru: Izin ================= */
@@ -2115,7 +2118,7 @@ function formulirIzin(selesai) {
     const h1 = await jalankan(tombol, function () { return panggil('ajukan_izin', { jenis: jenis.value, tanggal: dari.value, tanggal_selesai: sampai.value || dari.value, alasan: alasan.value }); }, 'Pengajuan terkirim ke kepala sekolah.');
     if (!h1) return;
     selesai();
-    tawarkanWa(h1.r.wa_kepsek, 'Kabari kepala sekolah lewat WhatsApp?', 'Pengajuan sudah dikirim ke email kepala sekolah. Kirim juga lewat WhatsApp bila perlu.');
+    tawarkanWa(h1.r.wa_kepsek, S.user.role === 'kepsek' ? 'Kabari Operasional lewat WhatsApp?' : 'Kabari kepala sekolah lewat WhatsApp?', S.user.role === 'kepsek' ? 'Pengajuan sudah dikirim ke email Operasional Pendidikan. Kirim juga lewat WhatsApp bila perlu.' : 'Pengajuan sudah dikirim ke email kepala sekolah. Kirim juga lewat WhatsApp bila perlu.');
   } }, ikon('masuk', 20), 'Kirim pengajuan');
   return h('section', { class: 'kartu-putih' },
     h('h2', { text: 'Form pengajuan' }),
@@ -2298,8 +2301,113 @@ VIEW.akun = async function (box) {
     h('footer', { class: 'profil-kaki' }, svgBox(GELOMBANG, 'gelombang atas'), h('div', { class: 'profil-kaki-isi' }, h('b', { text: (S.pub && S.pub.nama_sekolah) || 'Absensi' }), h('span', { text: slogan }))));
 };
 
-VIEW.beranda = function (box, id) { return S.user.role === 'guru' ? berandaGuru(box, id) : berandaPimpinan(box, id); };
-VIEW.izin = function (box, id) { return S.user.role === 'guru' ? izinGuru(box, id) : izinPimpinan(box, id); };
+
+/* ================= Tahap 2: peran baru ================= */
+async function izinKepsek(box, id) {
+  const tab = S.tabKep || 'guru';
+  const isi = h('div');
+  const seg = h('div', { class: 'segmen', role: 'group', 'aria-label': 'Jenis halaman izin' }, [['guru', 'Pengajuan guru'], ['saya', 'Izin saya']].map(function (t) {
+    return h('button', { type: 'button', 'aria-pressed': String(tab === t[0]), onclick: function () { S.tabKep = t[0]; tampil(); } }, t[1]);
+  }));
+  box.replaceChildren(seg, isi);
+  if (tab === 'guru') await izinPimpinan(isi, id); else await izinGuru(isi, id);
+}
+
+async function stripPimpinan(box, id) {
+  try {
+    const dua = await Promise.all([panggil('rekap_harian', { tanggal: hariIni() }), panggil('izin_menunggu')]);
+    if (id !== renderId) return;
+    const rek = dua[0], n = dua[1].length, j = rek.jumlah;
+    const hadir = (j.tepat || 0) + (j.terlambat || 0);
+    const baris = function (judul, ket, hash) {
+      return h('li', { class: 'baris klik', tabindex: '0', onclick: function () { location.hash = hash; }, onkeydown: function (e) { if (e.key === 'Enter') location.hash = hash; } },
+        h('div', { class: 'utama' }, h('div', { class: 'nama', text: judul }), h('div', { class: 'kecil', text: ket })), ikon('kanan', 18));
+    };
+    const sek = h('section', { class: 'kartu-putih' }, h('h2', { text: 'Untuk pimpinan' }), h('ul', { class: 'daftar' },
+      baris(n ? n + ' pengajuan izin menunggu keputusan' : 'Tidak ada pengajuan menunggu', 'Buka halaman Izin', '#/izin'),
+      baris(rek.libur ? 'Hari ini libur' : hadir + ' dari ' + rek.total + ' hadir hari ini', 'Lihat kehadiran semua guru', '#/kehadiran')));
+    const grid = box.querySelector('.ubin-grid');
+    if (grid) grid.before(sek); else box.append(sek);
+  } catch (e) { /* ringkasan pimpinan bersifat tambahan */ }
+}
+
+const laporanBulananAsli = VIEW.laporan;
+async function laporanRentang(box, id) {
+  const r = S.rentang || (S.rentang = { awal: bulanIni() + '-01', akhir: hariIni() });
+  const data = await panggil('rekap_rentang', { awal: r.awal, akhir: r.akhir });
+  if (id !== renderId) return;
+  let hadir = 0, telat = 0, alpa = 0;
+  data.baris.forEach(function (b) { hadir += b.hadir; telat += b.terlambat; alpa += b.alpa; });
+  const ubah = function (kunci) {
+    return function (e) {
+      const nilai = e.target.value;
+      if (!nilai) return;
+      const a = kunci === 'awal' ? nilai : r.awal, z = kunci === 'akhir' ? nilai : r.akhir;
+      if (z < a) { notif('Tanggal akhir tidak boleh sebelum tanggal awal.', 'gagal'); e.target.value = r[kunci]; return; }
+      if (tambahHari(a, 91) < z) { notif('Rentang maksimal 92 hari.', 'gagal'); e.target.value = r[kunci]; return; }
+      r[kunci] = nilai; tampil();
+    };
+  };
+  const kirim = h('button', { class: 'tb sek', onclick: function (e) { kirimLaporan(e.currentTarget, { jenis: 'rentang', awal: r.awal, akhir: r.akhir, ke: 'saya' }); } }, ikon('surat', 18), 'Kirim rekap ke email saya');
+  box.replaceChildren(
+    judulHal('Laporan rentang tanggal', data.hari_kerja_berlalu + ' hari kerja sudah berlalu pada rentang ini.'),
+    h('div', { class: 'bilah' }, isian('Dari tanggal', h('input', { type: 'date', value: r.awal, max: hariIni(), onchange: ubah('awal') })), isian('Sampai tanggal', h('input', { type: 'date', value: r.akhir, max: hariIni(), onchange: ubah('akhir') }))),
+    h('p', { class: 'kalimat', text: 'Total hadir ' + hadir + ', terlambat ' + telat + ', tanpa keterangan ' + alpa + '.' }),
+    h('ul', { class: 'daftar' }, data.baris.map(function (b) {
+      return h('li', { class: 'baris' }, h('div', { class: 'utama' }, h('div', { class: 'nama', text: b.nama }),
+        h('div', { class: 'kecil', text: 'Hadir ' + b.hadir + ', terlambat ' + b.terlambat + ', tanpa keterangan ' + b.alpa + ', izin ' + b.izin + ', dinas luar ' + b.dinas_luar })));
+    })),
+    h('div', { class: 'aksi' }, kirim));
+}
+VIEW.laporan = async function (box, id) {
+  const mode = S.lapMode || 'bulanan';
+  if (mode === 'rentang') await laporanRentang(box, id); else await laporanBulananAsli(box, id);
+  if (id !== renderId) return;
+  const sw = h('div', { class: 'segmen', role: 'group', 'aria-label': 'Jenis laporan' }, [['bulanan', 'Bulanan'], ['rentang', 'Rentang tanggal']].map(function (t) {
+    return h('button', { type: 'button', 'aria-pressed': String(mode === t[0]), onclick: function () { S.lapMode = t[0]; tampil(); } }, t[1]);
+  }));
+  const sub = box.querySelector('.sub-hal');
+  if (sub) sub.after(sw); else box.prepend(sw);
+};
+
+VIEW.pesanyys = async function (box) {
+  const ke = h('select', { 'aria-label': 'Tujuan pesan' }, [['keduanya', 'Operasional dan Kepala sekolah'], ['operasional', 'Operasional Pendidikan'], ['kepsek', 'Kepala sekolah']].map(function (o) { return h('option', { value: o[0], text: o[1] }); }));
+  const isi = h('textarea', { maxlength: '500', placeholder: 'Tulis pesan', 'aria-label': 'Isi pesan' });
+  const hitung = h('div', { class: 'hitung', text: '0/500' });
+  isi.addEventListener('input', function () { hitung.textContent = isi.value.length + '/500'; });
+  const tombol = h('button', { class: 'tb', type: 'button', onclick: async function () {
+    if (isi.value.trim().length < 5) { notif('Pesan terlalu pendek.', 'gagal'); return; }
+    const h1 = await jalankan(tombol, function () { return panggil('pesan_yayasan', { ke: ke.value, isi: isi.value }); }, 'Pesan dikirim.');
+    if (!h1) return;
+    isi.value = ''; hitung.textContent = '0/500';
+    if (h1.r.penerima_email > 0 && h1.r.email_terkirim === 0) notif('Email belum terkirim. Periksa pengaturan notifikasi.', 'gagal');
+    tawarkanWa(h1.r.wa, 'Kirim juga lewat WhatsApp?', 'Pesan sudah disiapkan sebagai pesan WhatsApp.');
+  } }, ikon('surat', 18), 'Kirim pesan');
+  box.replaceChildren(judulHal('Pesan', 'Kirim pesan ke Operasional Pendidikan dan Kepala sekolah.'), isian('Tujuan', ke), isian('Isi pesan', isi), hitung, h('div', { class: 'aksi' }, tombol));
+};
+
+VIEW.kartusaya = async function (box, id) {
+  let k = null, galat = '';
+  try { k = await panggil('kartu_saya'); } catch (e) { galat = e.message; }
+  if (id !== renderId) return;
+  box.replaceChildren(barJudul('Kartu Saya'),
+    k ? [kartuEl(k), h('p', { class: 'kecil', text: 'Tunjukkan kartu ini kepada petugas untuk dipindai. Jangan dibagikan kepada orang lain.' })]
+      : kosong('Kartu belum tersedia', galat || 'Hubungi admin.'));
+};
+VIEW.kehadiran = berandaPimpinan;
+
+VIEW.beranda = async function (box, id) {
+  const p = S.user.role;
+  if (p === 'guru') return berandaGuru(box, id);
+  if (p === 'kepsek') { await berandaGuru(box, id); if (id === renderId) await stripPimpinan(box, id); return; }
+  return berandaPimpinan(box, id);
+};
+VIEW.izin = function (box, id) {
+  const p = S.user.role;
+  if (p === 'guru') return izinGuru(box, id);
+  if (p === 'kepsek') return izinKepsek(box, id);
+  return izinPimpinan(box, id);
+};
 
 /* ================= QR: pemindai, layar sekolah, mode QR, kartu ================= */
 const POLA_TOKEN = /^[0-9A-F]{16}$/;
@@ -2524,7 +2632,7 @@ function kartuEl(k) {
 }
 
 VIEW.kartu = async function (box, id) {
-  const users = (await muatUsers(true)).filter(function (u) { return u.role === 'guru' && u.status === 'aktif'; }).sort(function (a, b) { return a.nama < b.nama ? -1 : 1; });
+  const users = (await muatUsers(true)).filter(function (u) { return (u.role === 'guru' || u.role === 'kepsek') && u.status === 'aktif'; }).sort(function (a, b) { return a.nama < b.nama ? -1 : 1; });
   if (id !== renderId) return;
   const pilihan = {};
   let q = '';
