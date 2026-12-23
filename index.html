@@ -258,6 +258,7 @@ progress{width:100%;height:10px;accent-color:var(--utama)}
   #area-cetak table.rekapb{font-size:8.5pt;margin-bottom:3mm}
   #area-cetak table.rekapb th{text-align:center;vertical-align:middle}
   #area-cetak table.rekapb td.n{text-align:left}
+  #area-cetak table.rekapb td.nw{white-space:nowrap}
   #area-cetak table.rekapb thead{display:table-header-group}
   #area-cetak table.rekapb tr{break-inside:avoid}
   #area-cetak .judul div{margin:0}
@@ -389,7 +390,7 @@ ul.kartu-putih{list-style:none}
 // Alamat Web App Apps Script (berakhiran /exec) dibaca dari berkas config.js.
 // Bila kosong, alamat diminta saat pertama kali dibuka dan disimpan di perangkat itu.
 const API_URL_DEFAULT = String(window.ABSENSI_API_URL || '').trim();
-const VERSI = '2.4';
+const VERSI = '2.5';
 const TGL_UPDATE = '18 November 2026';
 const LS = window.localStorage;
 const K = { api: 'absensi.api', token: 'absensi.token', dev: 'absensi.dev', suara: 'absensi.suara', pub: 'absensi.pub' };
@@ -1251,10 +1252,10 @@ async function keluar() {
 const NAV = { beranda: ['Beranda', 'rumah'], izin: ['Izin', 'surat'], laporan: ['Laporan', 'grafik'], keputusan: ['Keputusan', 'stempel'], kehadiran: ['Kehadiran', 'orang2'], pesanyys: ['Pesan', 'surat'], akun: ['Profil', 'orang'], riwayat: ['Riwayat', 'kalender'], guru: ['Guru', 'orang2'], pengaturan: ['Pengaturan', 'slider'], lainnya: ['Lainnya', 'kotak'] };
 const RUTE = {
   guru: { nav: ['beranda', 'riwayat', 'izin', 'akun'], semua: ['beranda', 'riwayat', 'izin', 'akun', 'notifikasi', 'kartusaya', 'wfhsaya'] },
-  kepsek: { nav: ['beranda', 'kehadiran', 'izin', 'laporan', 'akun'], semua: ['beranda', 'kehadiran', 'izin', 'laporan', 'keputusan', 'akun', 'riwayat', 'notifikasi', 'kartusaya', 'wfhsaya', 'wfh', 'rekapindividu', 'rekapitulasi'] },
+  kepsek: { nav: ['beranda', 'kehadiran', 'izin', 'laporan', 'akun'], semua: ['beranda', 'kehadiran', 'izin', 'laporan', 'keputusan', 'akun', 'riwayat', 'notifikasi', 'kartusaya', 'wfhsaya', 'wfh', 'rekapindividu', 'rekapitulasi', 'semester'] },
   operasional: { nav: ['beranda', 'izin', 'laporan', 'akun'], semua: ['beranda', 'izin', 'laporan', 'akun', 'wfh'] },
   yayasan: { nav: ['beranda', 'laporan', 'pesanyys', 'akun'], semua: ['beranda', 'laporan', 'pesanyys', 'akun', 'wfh'] },
-  admin: { nav: ['beranda', 'guru', 'laporan', 'pengaturan', 'lainnya'], semua: ['beranda', 'guru', 'laporan', 'pengaturan', 'lainnya', 'izin', 'absen', 'jadwal', 'berkas', 'wfh', 'rekapindividu', 'rekapitulasi', 'libur', 'pesan', 'keputusan', 'arsip', 'akun', 'layarqr', 'kartu', 'absenkartu'] }
+  admin: { nav: ['beranda', 'guru', 'laporan', 'pengaturan', 'lainnya'], semua: ['beranda', 'guru', 'laporan', 'pengaturan', 'lainnya', 'izin', 'absen', 'jadwal', 'berkas', 'wfh', 'rekapindividu', 'rekapitulasi', 'semester', 'libur', 'pesan', 'keputusan', 'arsip', 'akun', 'layarqr', 'kartu', 'absenkartu'] }
 };
 const INDUK = { layarqr: 'lainnya', kartu: 'lainnya', absenkartu: 'lainnya', izin: 'lainnya', absen: 'lainnya', libur: 'lainnya', pesan: 'lainnya', keputusan: 'lainnya', arsip: 'lainnya', akun: 'lainnya' };
 const PERAN = { admin: 'Administrator', kepsek: 'Kepala sekolah', guru: 'Guru', layar: 'Layar QR sekolah', yayasan: 'Yayasan', operasional: 'Operasional Pendidikan' };
@@ -2113,6 +2114,83 @@ VIEW.rekapitulasi = async function (box) {
     isian('Bulan', bulan), h('div', { class: 'aksi' }, muatBtn, cetak), ringkas);
 };
 
+function rupiah(n) { return 'Rp' + String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+const KAT_SEM = { tegas: ['Tindakan tegas', 'bahaya'], ringan: ['Teguran ringan', 'terlambat'], calon_apresiasi: ['Calon apresiasi', 'hadir'] };
+function cetakSemester(r) {
+  const th = function (t, a) { return h('th', Object.assign({ text: t }, a || {})); };
+  const kep = r.kepsek || {};
+  const ket = function (b) { return b.ditetapkan ? 'Penerima apresiasi' : b.kategori === 'calon_apresiasi' ? 'Calon apresiasi' : b.kategori === 'tegas' ? 'Tegas ' + b.bulan_tegas + ' bln' : b.kategori === 'ringan' ? 'Ringan ' + b.bulan_ringan + ' bln' : ''; };
+  const tabel = h('table', { class: 'rekap rekapb' },
+    h('thead', {}, h('tr', {}, ['NO', 'NAMA', 'NIY', 'PTK / JABATAN', 'HADIR', 'TERLAMBAT (KALI)', 'TERLAMBAT (MENIT)', 'PULANG AWAL (KALI)', 'IZIN PRIBADI (KALI)', 'IZIN PRIBADI (MENIT)', 'IZIN / CUTI', 'ALPA', 'KETERANGAN'].map(function (t) { return th(t); }))),
+    h('tbody', {}, r.baris.map(function (b) {
+      return h('tr', {}, selCetak(String(b.no)), selCetak(b.nama, 'n nw'), selCetak(b.niy), selCetak(b.jabatan || '', 'n nw'), selCetak(String(b.hadir)), selCetak(String(b.terlambat)), selCetak(String(b.terlambat_menit)),
+        selCetak(String(b.pulang_awal)), selCetak(String(b.izin_pribadi)), selCetak(String(b.izin_pribadi_menit)), selCetak(String(b.izin_cuti)), selCetak(String(b.alpa)), selCetak(ket(b), 'n nw'));
+    })));
+  const pen = r.baris.filter(function (b) { return b.ditetapkan; });
+  const tabelPen = pen.length ? h('table', { class: 'rekap rekapb' },
+    h('thead', {}, h('tr', {}, ['NO', 'NAMA', 'NIY', 'PTK / JABATAN', 'APRESIASI', 'TANDA TERIMA'].map(function (t) { return th(t); }))),
+    h('tbody', {}, pen.map(function (b, i) { return h('tr', { style: 'height:9mm' }, selCetak(String(i + 1)), selCetak(b.nama, 'n'), selCetak(b.niy), selCetak(b.jabatan || '', 'n'), selCetak(rupiah(r.nominal)), selCetak('')); }),
+      h('tr', {}, h('td', { colspan: '4', class: 'n', style: 'font-weight:700', text: 'JUMLAH' }), h('td', { class: 'c', style: 'font-weight:700', text: rupiah(r.nominal * pen.length) }), h('td', { class: 'c', text: '' }))))
+    : h('p', { text: 'Belum ada penerima apresiasi yang ditetapkan untuk semester ini.' });
+  const h0 = r.hitung;
+  const ttd = function () { return h('div', { class: 'ttd1' }, h('p', { text: (r.tempat || 'Prabumulih') + ', ' + tanggalPanjang(r.tanggal_ttd) }), h('p', { text: r.jabatan_kepsek }), h('div', { class: 'ruang' }),
+    h('p', { style: 'font-weight:700;text-decoration:underline', text: kep.nama || '(................................)' }), h('p', { text: kep.niy ? 'NIY. ' + kep.niy : '' })); };
+  const nodes = [
+    kopCetak(),
+    h('div', { class: 'judul' }, h('div', { text: 'Laporan Kehadiran Guru/Pegawai per Semester' }), h('div', { text: 'Semester ' + r.nama })),
+    tabel,
+    h('p', { class: 'catatan' }, h('b', { text: 'Catatan: ' }), 'Dari ' + h0.total + ' jumlah guru dan pegawai, ' + h0.ditetapkan + ' ditetapkan menerima apresiasi, ' + h0.calon + ' calon apresiasi, ' + h0.ringan + ' pernah menerima teguran ringan, dan ' + h0.tegas + ' pernah memerlukan tindakan tegas pada bulan-bulan yang dihitung.'),
+    h('p', { class: 'catatan kecil-cetak', text: 'Dihitung dari bulan: ' + r.bulan_dihitung.map(namaBulan).join(', ') + '. Bulan tanpa data kehadiran tidak dihitung.' + (r.selesai ? '' : ' Semester belum berakhir; angka masih sementara.') }),
+    ttd(),
+    h('section', { class: 'pindah' }, kopCetak(), h('div', { class: 'judul' }, h('div', { text: 'Daftar Penerima Apresiasi' }), h('div', { text: 'Semester ' + r.nama })), tabelPen, pen.length ? ttd() : null)
+  ];
+  cetakDokumen('Laporan Semester', nodes, { orientasi: 'landscape' });
+}
+
+VIEW.semester = async function (box) {
+  const kepsek = S.user.role === 'kepsek';
+  const d0 = new Date(); const bl = d0.getMonth() + 1;
+  const awal = S.semPeriode || (d0.getFullYear() + (bl >= 7 ? '-ganjil' : '-genap'));
+  const tahun = h('select', { 'aria-label': 'Tahun' }), jenis = h('select', { 'aria-label': 'Semester' }, h('option', { value: 'ganjil', text: 'Ganjil (Juli-Desember)' }), h('option', { value: 'genap', text: 'Genap (Januari-Juni)' }));
+  for (let t = d0.getFullYear(); t >= d0.getFullYear() - 3; t--) tahun.append(h('option', { value: String(t), text: String(t) }));
+  tahun.value = awal.slice(0, 4); jenis.value = awal.slice(5);
+  const hasil = h('div', {});
+  let data = null;
+  const cetak = h('button', { class: 'tb', disabled: true, onclick: function () { if (data) cetakSemester(data); } }, ikon('buku', 18), 'Cetak laporan');
+  async function muat() {
+    S.semPeriode = tahun.value + '-' + jenis.value;
+    const h1 = await jalankan(muatBtn, function () { return panggil('rekap_semester', { periode: S.semPeriode }); });
+    if (!h1) return;
+    data = h1.r; const t = data.hitung; const calonBelum = data.baris.filter(function (b) { return b.kategori === 'calon_apresiasi' && !b.ditetapkan; });
+    const daftar = data.baris.filter(function (b) { return b.kategori === 'calon_apresiasi' || b.ditetapkan; });
+    hasil.replaceChildren(
+      h('p', { class: 'kecil', text: 'Semester ' + data.nama + '. Dihitung dari bulan: ' + (data.bulan_dihitung.length ? data.bulan_dihitung.map(namaBulan).join(', ') : 'belum ada data') + (data.bulan_kosong.length ? '. Tanpa data (diabaikan): ' + data.bulan_kosong.map(namaBulan).join(', ') : '') + '.' }),
+      data.selesai ? null : h('div', { class: 'kotak-info', text: 'Semester belum berakhir, angka bulan berjalan masih sementara. Penetapan apresiasi sebaiknya menunggu semester selesai.' }),
+      h('dl', { class: 'angka' }, [['Pegawai', t.total], ['Calon apresiasi', t.calon], ['Sudah ditetapkan', t.ditetapkan], ['Teguran ringan', t.ringan], ['Tindakan tegas', t.tegas]].map(function (x) { return h('div', {}, h('dt', { text: x[0] }), h('dd', { text: String(x[1]) })); })),
+      h('p', { class: 'kecil', text: 'Calon apresiasi: seluruh bulan yang dihitung memenuhi syarat apresiasi (tanpa teguran). Nominal per penerima: ' + rupiah(data.nominal) + ' (ubah di Pengaturan).' }),
+      kepsek && calonBelum.length ? h('div', { class: 'aksi' }, h('button', { class: 'tb', onclick: function () { tetapkan(calonBelum); } }, 'Tetapkan ' + calonBelum.length + ' calon sebagai penerima')) : null,
+      daftar.length ? h('ul', { class: 'daftar' }, daftar.map(function (b) {
+        return h('li', { class: 'baris' }, h('div', { class: 'utama' }, h('div', { class: 'nama', text: b.nama }), h('div', { class: 'kecil', text: (b.jabatan || '') + ' | hadir ' + b.hadir + ' hari, ' + b.bulan_dinilai + ' bulan dinilai' })),
+          b.ditetapkan ? lencana('Penerima apresiasi', 'hadir') : lencana('Calon apresiasi', 'terlambat'),
+          kepsek && b.ditetapkan ? h('button', { class: 'tb kecil-tb bahaya', onclick: function () { cabut({ id: b.keputusan_id, tindakan: 'apresiasi', periode: data.bulan_akhir }, muat); } }, 'Cabut') : null);
+      })) : h('p', { class: 'kecil', text: 'Belum ada calon atau penerima apresiasi pada semester ini.' }));
+    cetak.disabled = false;
+  }
+  function tetapkan(calon) {
+    lapis('Tetapkan penerima apresiasi', function (tutup) {
+      const ok = h('button', { class: 'tb', onclick: async function () {
+        const h1 = await jalankan(ok, function () { return panggil('semester_tetapkan', { periode: S.semPeriode, niys: calon.map(function (b) { return b.niy; }) }); });
+        if (h1) { tutup(); notif(h1.r.ditetapkan + ' penerima ditetapkan. Pemberitahuan dikirim ke email masing-masing.'); muat(); }
+      } }, 'Ya, tetapkan');
+      return [h('p', { text: calon.length + ' pegawai akan ditetapkan sebagai penerima apresiasi semester ini sebesar ' + rupiah(data.nominal) + ' per orang. Mereka diberi tahu lewat email. Keputusan bisa dicabut lagi bila perlu.' }), h('div', { class: 'aksi' }, ok, h('button', { class: 'tb sek', onclick: tutup }, 'Batal'))];
+    });
+  }
+  const muatBtn = h('button', { class: 'tb sek', onclick: muat }, 'Tampilkan');
+  box.replaceChildren(barJudul('Laporan semester'),
+    h('p', { class: 'kecil', text: 'Akumulasi kehadiran enam bulan per pegawai, daftar calon apresiasi, dan penetapan penerima oleh kepala sekolah.' }),
+    isian('Tahun', tahun), isian('Semester', jenis), h('div', { class: 'aksi' }, muatBtn, cetak), hasil);
+};
+
 function bukaWfh(id, sesudah) {
   lapis('Laporan WFH', function (tutup) {
     const isi = h('div', {}, h('p', { class: 'kecil', text: 'Memuat...' }));
@@ -2560,7 +2638,7 @@ VIEW.pengaturan = async function (box, id) {
     { id: 'jam', judul: 'Jam dan hari kerja', isi: [F('jam_buka', 'Absen masuk dibuka pukul', 'jam'), F('jam_masuk', 'Batas jam masuk', 'jam'), F('toleransi_menit', 'Toleransi keterlambatan (menit)', 'angka'), F('jam_pulang_min', 'Absen pulang mulai pukul', 'jam'), F('hari_kerja', 'Hari kerja', 'hari'), F('pulang_lintas_jendela_jam', 'Batas absen pulang shift malam (jam setelah jam pulang)', 'angka', { bantuan: 'Jam, hari kerja, dan batas di atas dipakai bagi yang belum punya jadwal. Jadwal per orang dan shift diatur di menu Jadwal kerja.' }), F('bulan_mulai_tahun_ajaran', 'Tahun ajaran dimulai bulan', 'pilih', { pilihan: BULAN.map(function (b, i) { return [String(i + 1), b]; }) })] },
     { id: 'notif', judul: 'Notifikasi', isi: [F('email_kepsek', 'Email kepala sekolah', 'teks', { bantuan: 'Cadangan bila akun kepala sekolah belum punya email. Beberapa alamat dipisah koma.', hint: 'kepsek@sekolah.sch.id' }), F('wa_kepsek', 'Nomor WhatsApp kepala sekolah', 'teks', { hint: '0812...' }), F('email_operasional', 'Email Operasional Pendidikan', 'teks', { bantuan: 'Cadangan bila akun Operasional belum punya email. Dipakai untuk pengajuan izin kepala sekolah.', hint: 'operasional@sekolah.sch.id' }), F('wa_operasional', 'Nomor WhatsApp Operasional Pendidikan', 'teks', { hint: '0812...' }), F('wa_admin', 'Nomor WhatsApp admin', 'teks', { hint: '0812...', bantuan: 'Dipakai pada tombol bantuan Lupa kata sandi.' }), F('notif_email_aktif', 'Kirim notifikasi email', 'sakelar'), F('tautan_berlaku_jam', 'Tautan keputusan di email berlaku (jam)', 'angka'), F('wa_gateway', 'Pengiriman WhatsApp otomatis', 'pilih', { pilihan: [['none', 'Tidak aktif (kirim manual lewat tautan)'], ['fonnte', 'Gateway berlangganan (Fonnte)']], bantuan: 'Gateway butuh langganan dan token di Script Properties.' })] },
     { id: 'disiplin', judul: 'Batas catatan disiplin', isi: [F('batas_terlambat_bulan', 'Terlambat dalam sebulan (kali)', 'angka', { bantuan: 'Ditandai bila mencapai angka ini. Isi 0 bila tidak dipakai.' }), F('batas_menit_terlambat_bulan', 'Total menit terlambat dalam sebulan', 'angka'), F('batas_alpa_bulan', 'Tanpa keterangan dalam sebulan (hari)', 'angka'), F('batas_pulang_awal_bulan', 'Pulang awal dalam sebulan (kali)', 'angka', { bantuan: 'Pulang cepat yang disetujui tidak dihitung.' }), F('batas_izin_keluar_bulan', 'Izin keluar pribadi dalam sebulan (kali)', 'angka'), F('batas_izin_pribadi_menit_bulan', 'Total menit izin keluar pribadi dalam sebulan', 'angka'), F('batas_tegas_pengali', 'Pengali untuk tindakan tegas', 'angka', { bantuan: 'Tindakan tegas bila ada yang mencapai batas x angka ini, atau 3 jenis pelanggaran sekaligus. Contoh: 2.' })] },
-    { id: 'apresiasi', judul: 'Syarat calon apresiasi (informasi di rekapitulasi)', isi: [F('apresiasi_maks_terlambat_kali', 'Terlambat paling banyak (kali)', 'angka'), F('apresiasi_maks_alpa', 'Tanpa keterangan paling banyak (hari)', 'angka'), F('apresiasi_maks_pulang_awal', 'Pulang awal paling banyak (kali)', 'angka'), F('apresiasi_maks_izin_pribadi_menit', 'Izin keluar pribadi paling banyak (menit)', 'angka', { bantuan: 'Penetapan penerima apresiasi dilakukan per semester oleh kepala sekolah.' })] }
+    { id: 'apresiasi', judul: 'Syarat calon apresiasi (informasi di rekapitulasi)', isi: [F('apresiasi_nominal', 'Nominal apresiasi per penerima semester (Rp)', 'angka', { bantuan: 'Hanya angka, tanpa titik. Contoh: 500000.' }), F('apresiasi_maks_terlambat_kali', 'Terlambat paling banyak (kali)', 'angka'), F('apresiasi_maks_alpa', 'Tanpa keterangan paling banyak (hari)', 'angka'), F('apresiasi_maks_pulang_awal', 'Pulang awal paling banyak (kali)', 'angka'), F('apresiasi_maks_izin_pribadi_menit', 'Izin keluar pribadi paling banyak (menit)', 'angka', { bantuan: 'Penetapan penerima apresiasi dilakukan per semester oleh kepala sekolah.' })] }
   ];
   const peta = SEKSI.map(function (s) { return bagianPengaturan(s, P); });
   box.replaceChildren(judulHal('Pengaturan', 'Data sekolah, tampilan, lokasi, jam kerja, dan notifikasi.'), peta.map(function (d) { return d; }));
@@ -2642,6 +2720,7 @@ VIEW.lainnya = async function (box) {
     item('wfh', 'buku', 'Laporan WFH', 'Kegiatan dan foto pegawai yang WFH'),
     item('rekapindividu', 'kalender', 'Rekap individu', 'Cetak daftar kehadiran bulanan per pegawai'),
     item('rekapitulasi', 'kalender', 'Rekapitulasi bulanan', 'Cetak rekapitulasi seluruh pegawai dan lampiran tindak lanjut'),
+    item('semester', 'kalender', 'Laporan semester', 'Akumulasi 6 bulan, calon dan penerima apresiasi'),
     item('berkas', 'arsip', 'Penyimpanan berkas', 'Folder Drive, penamaan berkas, aturan foto WFH'),
     item('libur', 'kalender', 'Hari libur', 'Libur nasional, libur semester, cuti bersama'),
     item('pesan', 'chat', 'Pesan WhatsApp', 'Pengumuman dan pengingat ke guru'),
@@ -3195,7 +3274,8 @@ VIEW.laporan = async function (box, id) {
   if (sub) sub.after(sw); else box.prepend(sw);
   sw.after(h('div', { class: 'aksi', style: 'margin:0 0 8px' }, h('button', { class: 'tb sek kecil-tb', onclick: function () { location.hash = '#/wfh'; } }, ikon('buku', 16), 'Laporan WFH'),
     S.user.role === 'admin' || S.user.role === 'kepsek' ? h('button', { class: 'tb sek kecil-tb', onclick: function () { location.hash = '#/rekapindividu'; } }, ikon('kalender', 16), 'Rekap individu') : null,
-    S.user.role === 'admin' || S.user.role === 'kepsek' ? h('button', { class: 'tb sek kecil-tb', onclick: function () { location.hash = '#/rekapitulasi'; } }, ikon('kalender', 16), 'Rekapitulasi') : null));
+    S.user.role === 'admin' || S.user.role === 'kepsek' ? h('button', { class: 'tb sek kecil-tb', onclick: function () { location.hash = '#/rekapitulasi'; } }, ikon('kalender', 16), 'Rekapitulasi') : null,
+    S.user.role === 'admin' || S.user.role === 'kepsek' ? h('button', { class: 'tb sek kecil-tb', onclick: function () { location.hash = '#/semester'; } }, ikon('kalender', 16), 'Semester') : null));
 };
 
 VIEW.pesanyys = async function (box) {
